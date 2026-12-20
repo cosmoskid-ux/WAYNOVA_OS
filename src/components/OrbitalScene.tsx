@@ -75,7 +75,7 @@ export default function OrbitalScene() {
 
     ringSpecs.forEach((spec, index) => {
       const group = new THREE.Group()
-      group.rotation.set(...spec.rotation)
+      group.rotation.set(spec.rotation[0], spec.rotation[1], spec.rotation[2])
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(spec.radius, spec.tube, 8, 220),
         new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: spec.opacity }),
