@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import {
-  Activity, ArrowUpRight, AudioLines, BookOpen, Boxes, BrainCircuit, CalendarDays,
-  ChevronRight, Command, Compass, Cpu, Database, Globe2, Layers3, MessageSquare,
+  Activity, ArrowUpRight, BookOpen, Boxes, BrainCircuit, CalendarDays,
+  ChevronRight, Command, Compass, Cpu, Database, Globe2, Layers3,
   Mic, Plus, Search, Send, Settings2, ShieldCheck, Sparkles, Workflow,
 } from 'lucide-react'
 import OrbitalScene from './components/OrbitalScene'
