@@ -72,9 +72,7 @@ export default function App() {
 
           <section className="command-stage">
             <div className="stage-grid" />
-            <div className="stage-topline"><span><i /> CENTRAL INTELLIGENCE</span><span>WN / CORE-01</span></div>
-            <div className="stage-copy">
-              <div className="core-status"><span className="pulse-dot" /> SYSTEM CONCEPT <span className="status-divider">/</span> INITIAL FOUNDATION</div>
+                        <div className="stage-copy">
               <h2>More than a<br /><em>command centre.</em></h2>
               <p>One environment for thinking, learning, creating and getting things done.</p>
               <button className="explore-button" onClick={() => setActiveModule('Intelligence Core')}>Enter intelligence core <ArrowUpRight size={16} /></button>
@@ -84,7 +82,7 @@ export default function App() {
           </section>
 
           <section className="command-section">
-            <div className="section-heading"><div><span className="section-kicker">INTERACTION LAYER</span><h3>What are we working on?</h3></div><span className="text-muted">NATURAL LANGUAGE INPUT</span></div>
+            <div className="section-heading"><div><h3>What are we working on?</h3></div><span className="text-muted">NATURAL LANGUAGE INPUT</span></div>
             <form className="command-box" onSubmit={submitCommand}>
               <span className="command-orb"><Command size={17} /></span>
               <input value={command} onChange={(event) => setCommand(event.target.value)} placeholder="Give WAYNOVA a task, question or idea..." aria-label="Enter a command" />
@@ -96,7 +94,7 @@ export default function App() {
           </section>
 
           <section className="modules-section">
-            <div className="section-heading"><div><span className="section-kicker">SYSTEM ARCHITECTURE</span><h3>Explore your environment</h3></div><span className="text-muted">MODULAR BY DESIGN</span></div>
+            <div className="section-heading"><div><h3>Explore your environment</h3></div><span className="text-muted">MODULAR BY DESIGN</span></div>
             <div className="module-grid">
               {modules.slice(0, 6).map(({ name, detail, icon: Icon, state }, index) => (
                 <button className={activeModule === name ? 'module-card selected' : 'module-card'} key={name} onClick={() => setActiveModule(name)}>
