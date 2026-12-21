@@ -1,4 +1,5 @@
 name: WAYNOVA OS preview
+# Deployment is triggered by pushes to main and manual workflow dispatch.
 
 on:
   pull_request:
