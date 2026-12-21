@@ -73,8 +73,6 @@ export default function App() {
           <section className="command-stage">
             <div className="stage-grid" />
                         <div className="stage-copy">
-              <h2>More than a<br /><em>command centre.</em></h2>
-              <p>One environment for thinking, learning, creating and getting things done.</p>
               <button className="explore-button" onClick={() => setActiveModule('Intelligence Core')}>Enter intelligence core <ArrowUpRight size={16} /></button>
             </div>
             <div className="orbital-wrap"><div className="orbital-aura" /><OrbitalScene /><div className="orbit-label orbit-label-one"><span /> COGNITION <b>01</b></div><div className="orbit-label orbit-label-two"><span /> MEMORY <b>02</b></div><div className="orbit-caption"><span>WN</span><b>NEURAL FIELD</b><small>REAL-TIME 3D RENDER</small></div></div>
