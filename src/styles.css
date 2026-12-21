@@ -325,7 +325,6 @@
   opacity: 1;
   pointer-events: auto;
   animation: panel-orbit 36s linear infinite;
-  animation-delay: calc(var(--tile-index) * -4.5s);
   transition: border-color .2s, background .2s, box-shadow .2s;
 }
 @keyframes panel-orbit {
