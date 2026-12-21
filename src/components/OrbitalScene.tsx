@@ -92,7 +92,7 @@ export default function OrbitalScene() {
       if (!reducedMotion) {
         core.rotation.y += .0012
         core.rotation.x = Math.sin(performance.now() * .00022) * .035
-        bands.forEach((band, index) => { band.rotation.z += index === 0 ? .0018 : index === 1 ? -.0011 : .0007 })
+        bands.forEach((band, bandIndex) => { band.rotation.z += bandIndex === 0 ? .0018 : bandIndex === 1 ? -.0011 : .0007 })
         heart.scale.setScalar(1 + Math.sin(performance.now() * .0017) * .045)
         stars.rotation.y -= .00006
       }
