@@ -43,8 +43,8 @@ export default function App() {
             <div className="workspace-halo" />
             <div className="core-center"><OrbitalScene /><span className="core-caption">INTELLIGENCE CORE</span></div>
             <div className="orbit-panels">
-              {modules.map(({ name, detail, icon: Icon }, index) => (
-                <button key={name} className={activeModule === name ? 'orbit-panel active' : 'orbit-panel'} style={{ '--panel-index': index } as React.CSSProperties} onClick={() => setActiveModule(name)}>
+              {modules.map(({ name, detail, icon: Icon }) => (
+                <button key={name} className={activeModule === name ? 'orbit-panel active' : 'orbit-panel'} onClick={() => setActiveModule(name)}>
                   <span className="panel-icon"><Icon size={19}/></span><span className="panel-copy"><b>{name}</b><small>{detail}</small></span><span className="panel-state">{activeModule === name ? 'ACTIVE' : 'OPEN'}</span>
                 </button>
               ))}
