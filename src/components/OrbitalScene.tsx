@@ -56,7 +56,7 @@ export default function OrbitalScene() {
       { radius: 1.28, tube: .018, color: 0xa99aff, opacity: .62, tilt: [1.25, .4, -.55] },
       { radius: 1.34, tube: .012, color: 0xe5d5a8, opacity: .42, tilt: [.25, 1.1, .8] },
     ]
-    bandSpecs.forEach((spec, index) => {
+    bandSpecs.forEach((spec) => {
       const band = new THREE.Mesh(
         new THREE.TorusGeometry(spec.radius, spec.tube, 12, 240),
         new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: spec.opacity })
@@ -92,7 +92,7 @@ export default function OrbitalScene() {
       if (!reducedMotion) {
         core.rotation.y += .0012
         core.rotation.x = Math.sin(performance.now() * .00022) * .035
-        bands.forEach((band, index) => { band.rotation.z += index === 0 ? .0018 : index === 1 ? -.0011 : .0007 })
+        bands.forEach((band, bandIndex) => { band.rotation.z += bandIndex === 0 ? .0018 : bandIndex === 1 ? -.0011 : .0007 })
         heart.scale.setScalar(1 + Math.sin(performance.now() * .0017) * .045)
         stars.rotation.y -= .00006
       }
