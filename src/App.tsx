@@ -66,9 +66,9 @@ export default function App() {
   }
 
   return (
-    <main className="waynova home-mode" onClick={() => { if (tilesVisible) setTilesVisible(false) }}>
+    <main className="waynova home-mode" onClick={() => setTilesVisible((visible) => !visible)}>
       <div className={tilesVisible ? 'home-screen tiles-visible' : 'home-screen'}>
-        <button className="home-core" onClick={(event) => { event.stopPropagation(); setTilesVisible((visible) => !visible) }} aria-label={tilesVisible ? 'Hide department tiles' : 'Reveal department tiles'}>
+        <button className="home-core"  aria-label={tilesVisible ? 'Hide department tiles' : 'Reveal department tiles'}>
           <span className="entry-aura"/>
           <OrbitalScene/>
         </button>
