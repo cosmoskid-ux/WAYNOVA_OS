@@ -303,3 +303,60 @@
   .home-tile:nth-child(7){--orbit-x:calc(-1 * min(35vw,132px));--orbit-y:0px}
   .home-tile:nth-child(8){--orbit-x:calc(-1 * min(24vw,92px));--orbit-y:calc(-1 * min(21svh,168px))}
 }
+
+
+/* Animated orbital department panels. The home core remains stationary;
+   only the eight tiles travel around it. */
+.home-screen.tiles-visible .home-tiles {
+  display: block;
+  pointer-events: auto;
+}
+.home-screen.tiles-visible .home-tile {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(190px, 22vw);
+  min-height: 66px;
+  transform: translate(-50%, -50%);
+  offset-path: ellipse(clamp(150px, 34vw, 470px) clamp(170px, 31svh, 310px) at 50% 50%);
+  offset-rotate: 0deg;
+  offset-anchor: center;
+  offset-distance: calc(var(--tile-index) * 12.5%);
+  opacity: 1;
+  pointer-events: auto;
+  animation: panel-orbit 36s linear infinite;
+  animation-delay: calc(var(--tile-index) * -4.5s);
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+@keyframes panel-orbit {
+  from { offset-distance: calc(var(--tile-index) * 12.5%); }
+  to { offset-distance: calc(var(--tile-index) * 12.5% + 100%); }
+}
+.home-screen.tiles-visible .home-tile:hover,
+.home-screen.tiles-visible .home-tile:focus-visible {
+  z-index: 5;
+  border-color: rgba(223,194,126,.72);
+  box-shadow: 0 0 24px rgba(168,154,255,.2), 0 14px 38px rgba(0,0,0,.3);
+}
+@media (max-width: 560px) {
+  .home-screen.tiles-visible .home-tile {
+    width: min(148px, 41vw);
+    min-height: 54px;
+    padding: 7px;
+    gap: 6px;
+    offset-path: ellipse(clamp(112px, 31vw, 145px) clamp(190px, 29svh, 260px) at 50% 50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-screen.tiles-visible .home-tile {
+    animation: none !important;
+  }
+  .home-screen.tiles-visible .home-tile:nth-child(1) { offset-distance: 0%; }
+  .home-screen.tiles-visible .home-tile:nth-child(2) { offset-distance: 12.5%; }
+  .home-screen.tiles-visible .home-tile:nth-child(3) { offset-distance: 25%; }
+  .home-screen.tiles-visible .home-tile:nth-child(4) { offset-distance: 37.5%; }
+  .home-screen.tiles-visible .home-tile:nth-child(5) { offset-distance: 50%; }
+  .home-screen.tiles-visible .home-tile:nth-child(6) { offset-distance: 62.5%; }
+  .home-screen.tiles-visible .home-tile:nth-child(7) { offset-distance: 75%; }
+  .home-screen.tiles-visible .home-tile:nth-child(8) { offset-distance: 87.5%; }
+}
