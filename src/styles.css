@@ -296,10 +296,10 @@
   .home-tile .panel-copy small{font-size:7px;line-height:1.2}
   .home-tile:nth-child(1){--orbit-x:0px;--orbit-y:calc(-1 * min(30svh,240px))}
   .home-tile:nth-child(2){--orbit-x:min(24vw,92px);--orbit-y:calc(-1 * min(21svh,168px))}
-  .home-tile:nth-child(3){--orbit-x:min(37vw,142px);--orbit-y:0px}
+  .home-tile:nth-child(3){--orbit-x:min(35vw,132px);--orbit-y:0px}
   .home-tile:nth-child(4){--orbit-x:min(24vw,92px);--orbit-y:min(21svh,168px)}
   .home-tile:nth-child(5){--orbit-x:0px;--orbit-y:min(30svh,240px)}
   .home-tile:nth-child(6){--orbit-x:calc(-1 * min(24vw,92px));--orbit-y:min(21svh,168px)}
-  .home-tile:nth-child(7){--orbit-x:calc(-1 * min(37vw,142px));--orbit-y:0px}
+  .home-tile:nth-child(7){--orbit-x:calc(-1 * min(35vw,132px));--orbit-y:0px}
   .home-tile:nth-child(8){--orbit-x:calc(-1 * min(24vw,92px));--orbit-y:calc(-1 * min(21svh,168px))}
 }
