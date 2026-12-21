@@ -65,14 +65,28 @@ export default function OrbitalScene() {
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100)
     camera.position.set(0, 0, 5.4)
 
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance',
-    })
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance',
+      })
+    } catch (error) {
+      console.warn('WAYNOVA core is using its visual fallback because WebGL is unavailable.', error)
+      host.classList.add('orbital-fallback')
+      return () => host.classList.remove('orbital-fallback')
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6))
     renderer.setClearColor(0x000000, 0)
     host.appendChild(renderer.domElement)
+    const handleContextLost = (event: Event) => {
+      event.preventDefault()
+      host.classList.add('orbital-fallback')
+    }
+    const handleContextRestored = () => host.classList.remove('orbital-fallback')
+    renderer.domElement.addEventListener('webglcontextlost', handleContextLost)
+    renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored)
 
     const core = new THREE.Group()
     scene.add(core)
@@ -160,8 +174,11 @@ export default function OrbitalScene() {
       heartMaterial.dispose()
       aura.material.dispose()
       glowTexture.dispose()
+      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost)
+      renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored)
       renderer.dispose()
       renderer.domElement.remove()
+      host.classList.remove('orbital-fallback')
     }
   }, [])
 
