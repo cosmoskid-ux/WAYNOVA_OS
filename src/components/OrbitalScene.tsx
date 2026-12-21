@@ -7,163 +7,100 @@ export default function OrbitalScene() {
   useEffect(() => {
     const host = hostRef.current
     if (!host) return
-
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
     camera.position.set(0, 0, 8.2)
-
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6))
     renderer.setClearColor(0x000000, 0)
     host.appendChild(renderer.domElement)
 
     const core = new THREE.Group()
     scene.add(core)
-
     const glowCanvas = document.createElement('canvas')
-    glowCanvas.width = 256
-    glowCanvas.height = 256
-    const context = glowCanvas.getContext('2d')
-    if (context) {
-      const gradient = context.createRadialGradient(128, 128, 4, 128, 128, 124)
-      gradient.addColorStop(0, 'rgba(189,174,255,0.42)')
-      gradient.addColorStop(0.28, 'rgba(125,103,255,0.17)')
-      gradient.addColorStop(0.62, 'rgba(84,66,196,0.055)')
-      gradient.addColorStop(1, 'rgba(84,66,196,0)')
-      context.fillStyle = gradient
-      context.fillRect(0, 0, 256, 256)
+    glowCanvas.width = 256; glowCanvas.height = 256
+    const ctx = glowCanvas.getContext('2d')
+    if (ctx) {
+      const gradient = ctx.createRadialGradient(128, 128, 5, 128, 128, 124)
+      gradient.addColorStop(0, 'rgba(204,187,255,.48)')
+      gradient.addColorStop(.3, 'rgba(132,103,255,.24)')
+      gradient.addColorStop(.68, 'rgba(81,59,190,.07)')
+      gradient.addColorStop(1, 'rgba(81,59,190,0)')
+      ctx.fillStyle = gradient; ctx.fillRect(0, 0, 256, 256)
     }
     const glowTexture = new THREE.CanvasTexture(glowCanvas)
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }))
-    glow.scale.set(5.8, 5.8, 1)
-    core.add(glow)
+    const aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }))
+    aura.scale.set(5.6, 5.6, 1); core.add(aura)
 
-    const innerGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }))
-    innerGlow.scale.set(3.1, 3.1, 1)
-    core.add(innerGlow)
-
-    const coreShell = new THREE.Mesh(
-      new THREE.SphereGeometry(1.08, 48, 48),
-      new THREE.MeshBasicMaterial({ color: 0x7568dc, transparent: true, opacity: 0.075, side: THREE.DoubleSide }),
+    // A smooth, luminous sphere replaces the previous polygonal wireframe geometry.
+    const shell = new THREE.Mesh(
+      new THREE.SphereGeometry(1.12, 96, 96),
+      new THREE.MeshPhysicalMaterial({ color: 0x7968d8, roughness: .22, metalness: .38, transparent: true, opacity: .78, clearcoat: 1, clearcoatRoughness: .18 })
     )
-    core.add(coreShell)
-
-    const wireShell = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.18, 2),
-      new THREE.MeshBasicMaterial({ color: 0xa99bff, wireframe: true, transparent: true, opacity: 0.44 }),
+    core.add(shell)
+    const inner = new THREE.Mesh(
+      new THREE.SphereGeometry(.83, 72, 72),
+      new THREE.MeshBasicMaterial({ color: 0x372b83, transparent: true, opacity: .36 })
     )
-    core.add(wireShell)
-
-    const innerMesh = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.72, 1),
-      new THREE.MeshBasicMaterial({ color: 0xd2c9ff, wireframe: true, transparent: true, opacity: 0.2 }),
+    core.add(inner)
+    const heart = new THREE.Mesh(
+      new THREE.SphereGeometry(.35, 48, 48),
+      new THREE.MeshBasicMaterial({ color: 0xc5a7ff, transparent: true, opacity: .72 })
     )
-    core.add(innerMesh)
+    core.add(heart)
 
-    const nucleus = new THREE.Mesh(
-      new THREE.SphereGeometry(0.16, 24, 24),
-      new THREE.MeshBasicMaterial({ color: 0xf1d99c, transparent: true, opacity: 0.95 }),
-    )
-    core.add(nucleus)
-
-    const rings: THREE.Group[] = []
-    const ringSpecs = [
-      { radius: 1.68, tube: 0.008, color: 0xe0c27e, opacity: 0.8, rotation: [0.88, 0.2, 0.32] as const, speed: 0.0024 },
-      { radius: 2.08, tube: 0.005, color: 0x8c7eff, opacity: 0.52, rotation: [1.3, 0.22, -0.55] as const, speed: -0.0015 },
-      { radius: 2.43, tube: 0.0035, color: 0xb6a8ff, opacity: 0.28, rotation: [0.35, 1.05, 0.82] as const, speed: 0.0009 },
+    // Soft curved bands sit close to the sphere, like layered energy currents.
+    const bands: THREE.Mesh[] = []
+    const bandSpecs = [
+      { radius: 1.2, tube: .035, color: 0xe3c47e, opacity: .88, tilt: [.9, .15, .2] },
+      { radius: 1.28, tube: .018, color: 0xa99aff, opacity: .62, tilt: [1.25, .4, -.55] },
+      { radius: 1.34, tube: .012, color: 0xe5d5a8, opacity: .42, tilt: [.25, 1.1, .8] },
     ]
-
-    ringSpecs.forEach((spec, index) => {
-      const group = new THREE.Group()
-      group.rotation.set(spec.rotation[0], spec.rotation[1], spec.rotation[2])
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(spec.radius, spec.tube, 8, 220),
-        new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: spec.opacity }),
+    bandSpecs.forEach((spec, index) => {
+      const band = new THREE.Mesh(
+        new THREE.TorusGeometry(spec.radius, spec.tube, 12, 240),
+        new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: spec.opacity })
       )
-      group.add(ring)
-
-      const markerAngle = index * 1.9 + 0.65
-      const marker = new THREE.Mesh(
-        new THREE.SphereGeometry(index === 0 ? 0.055 : 0.038, 16, 16),
-        new THREE.MeshBasicMaterial({ color: index === 0 ? 0xf0d596 : 0xbcb1ff }),
-      )
-      marker.position.set(Math.cos(markerAngle) * spec.radius, Math.sin(markerAngle) * spec.radius, 0)
-      group.add(marker)
-
-      const markerGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, color: index === 0 ? 0xe6c77e : 0x9586ff, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }))
-      markerGlow.position.copy(marker.position)
-      markerGlow.scale.set(0.48, 0.48, 1)
-      group.add(markerGlow)
-      core.add(group)
-      rings.push(group)
-      ;(group.userData as { speed: number }).speed = spec.speed
+      band.rotation.set(spec.tilt[0], spec.tilt[1], spec.tilt[2])
+      core.add(band); bands.push(band)
     })
 
-    const starCount = 520
-    const positions = new Float32Array(starCount * 3)
-    const starSizes = new Float32Array(starCount)
-    for (let i = 0; i < starCount; i += 1) {
-      const radius = 2.7 + Math.random() * 4.3
+    const starsGeometry = new THREE.BufferGeometry()
+    const positions = new Float32Array(260 * 3)
+    for (let i = 0; i < 260; i++) {
+      const radius = 2.5 + Math.random() * 4.2
       const theta = Math.random() * Math.PI * 2
       const phi = Math.acos(2 * Math.random() - 1)
       positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta)
       positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta)
       positions[i * 3 + 2] = radius * Math.cos(phi)
-      starSizes[i] = 0.5 + Math.random() * 0.9
     }
-    const starGeometry = new THREE.BufferGeometry()
-    starGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    starGeometry.setAttribute('aScale', new THREE.BufferAttribute(starSizes, 1))
-    const stars = new THREE.Points(
-      starGeometry,
-      new THREE.PointsMaterial({ color: 0xc8c2ff, size: 0.022, transparent: true, opacity: 0.72, sizeAttenuation: true }),
-    )
+    starsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    const stars = new THREE.Points(starsGeometry, new THREE.PointsMaterial({ color: 0xbab0ff, size: .018, transparent: true, opacity: .58 }))
     scene.add(stars)
 
-    const finePoints = new THREE.Group()
-    for (let i = 0; i < 18; i += 1) {
-      const angle = (i / 18) * Math.PI * 2
-      const radius = 2.58 + (i % 3) * 0.12
-      const point = new THREE.Mesh(
-        new THREE.SphereGeometry(0.012, 8, 8),
-        new THREE.MeshBasicMaterial({ color: i % 4 === 0 ? 0xe2c783 : 0x8d83e8, transparent: true, opacity: 0.65 }),
-      )
-      point.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius * 0.72, (i % 5 - 2) * 0.13)
-      finePoints.add(point)
-    }
-    core.add(finePoints)
-
     const resize = () => {
-      const width = Math.max(host.clientWidth, 1)
-      const height = Math.max(host.clientHeight, 1)
-      camera.aspect = width / height
-      camera.updateProjectionMatrix()
-      renderer.setSize(width, height, false)
+      const width = Math.max(host.clientWidth, 1), height = Math.max(host.clientHeight, 1)
+      camera.aspect = width / height; camera.updateProjectionMatrix(); renderer.setSize(width, height, false)
     }
     resize()
-    const observer = new ResizeObserver(resize)
-    observer.observe(host)
-
-    let frame = 0
+    const observer = new ResizeObserver(resize); observer.observe(host)
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frame = 0
     const animate = () => {
-      frame = window.requestAnimationFrame(animate)
+      frame = requestAnimationFrame(animate)
       if (!reducedMotion) {
-        core.rotation.y += 0.00125
-        core.rotation.x = Math.sin(Date.now() * 0.00022) * 0.055
-        rings.forEach((ring) => { ring.rotation.z += (ring.userData as { speed: number }).speed })
-        stars.rotation.y -= 0.00008
-        innerMesh.rotation.y -= 0.0018
-        innerMesh.rotation.x += 0.0007
-        nucleus.scale.setScalar(1 + Math.sin(Date.now() * 0.002) * 0.055)
+        core.rotation.y += .0012
+        core.rotation.x = Math.sin(performance.now() * .00022) * .035
+        bands.forEach((band, index) => { band.rotation.z += index === 0 ? .0018 : index === 1 ? -.0011 : .0007 })
+        heart.scale.setScalar(1 + Math.sin(performance.now() * .0017) * .045)
+        stars.rotation.y -= .00006
       }
       renderer.render(scene, camera)
     }
     animate()
-
     return () => {
-      window.cancelAnimationFrame(frame)
-      observer.disconnect()
+      cancelAnimationFrame(frame); observer.disconnect()
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
           object.geometry.dispose()
@@ -173,11 +110,9 @@ export default function OrbitalScene() {
         }
         if (object instanceof THREE.Sprite) object.material.dispose()
       })
-      glowTexture.dispose()
-      renderer.dispose()
-      renderer.domElement.remove()
+      glowTexture.dispose(); renderer.dispose(); renderer.domElement.remove()
     }
   }, [])
 
-  return <div className="orbital-scene" ref={hostRef} aria-label="Animated three-dimensional WAYNOVA intelligence core" role="img" />
+  return <div className="orbital-scene" ref={hostRef} aria-label="WAYNOVA smooth spherical intelligence core" role="img" />
 }
