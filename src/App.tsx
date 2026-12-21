@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type CSSProperties } from 'react'
 import { Activity, BookOpen, Boxes, BrainCircuit, Compass, Cpu, Globe2, Layers3, Mic, Search, Send, Settings2, ShieldCheck, Sparkles, Workflow, ArrowLeft, X } from 'lucide-react'
 import OrbitalScene from './components/OrbitalScene'
+import SpatialStudio from './components/SpatialStudio'
 
 const modules = [
   { name: 'Intelligence Core', detail: 'Reasoning & orchestration', icon: BrainCircuit },
@@ -25,6 +26,10 @@ export default function App() {
     if (!command.trim()) return
     setNotice('Command received by the interface. The Intelligence Core is not connected yet.')
     setCommand('')
+  }
+
+  if (departmentOpen && (activeModule.name === 'Spatial Studio' || activeModule.name === 'Earth Intelligence')) {
+    return <SpatialStudio onClose={() => { setDepartmentOpen(false); setTilesVisible(false) }} />
   }
 
   if (departmentOpen) {
