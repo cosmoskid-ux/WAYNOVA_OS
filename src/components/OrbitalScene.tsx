@@ -1,118 +1,169 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
+const vertexShader = `
+  varying vec2 vUv;
+  varying vec3 vNormal;
+  varying vec3 vViewPosition;
+  void main() {
+    vUv = uv;
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    vNormal = normalize(normalMatrix * normal);
+    vViewPosition = -mvPosition.xyz;
+    gl_Position = projectionMatrix * mvPosition;
+  }
+`
+
+const fragmentShader = `
+  uniform float uTime;
+  varying vec2 vUv;
+  varying vec3 vNormal;
+  varying vec3 vViewPosition;
+
+  void main() {
+    vec2 uv = vUv;
+    float t = uTime * 0.22;
+
+    float driftA = sin(uv.y * 17.0 + sin(uv.x * 11.0 - t) * 2.4 - t * 2.0);
+    float driftB = sin(uv.x * 23.0 - uv.y * 13.0 + t * 1.7);
+    float cloud = driftA * 0.55 + driftB * 0.32;
+    float pulse = sin(uv.y * 8.0 + uv.x * 6.0 - t * 2.5) * 0.5 + 0.5;
+
+    vec3 deep = vec3(0.075, 0.035, 0.20);
+    vec3 violet = vec3(0.34, 0.19, 0.78);
+    vec3 lavender = vec3(0.68, 0.48, 1.0);
+    vec3 gold = vec3(1.0, 0.73, 0.34);
+
+    float lightFlow = smoothstep(-0.42, 0.72, cloud + pulse * 0.28);
+    vec3 color = mix(deep, violet, lightFlow);
+    color = mix(color, lavender, smoothstep(0.42, 0.9, cloud + pulse * 0.42) * 0.62);
+
+    float current = sin(uv.x * 19.0 + sin(uv.y * 14.0 + t) * 2.1 - uv.y * 9.0 - t * 2.4);
+    float goldFilament = smoothstep(0.91, 0.985, current) * smoothstep(0.12, 0.7, pulse);
+    color = mix(color, gold, goldFilament * 0.92);
+
+    float innerGlow = exp(-((uv.x - 0.48) * (uv.x - 0.48) + (uv.y - 0.52) * (uv.y - 0.52)) * 8.0);
+    color += vec3(0.25, 0.12, 0.48) * innerGlow * 0.42;
+
+    vec3 normal = normalize(vNormal);
+    vec3 viewDir = normalize(vViewPosition);
+    float rim = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.6);
+    color += mix(vec3(0.25, 0.13, 0.72), vec3(1.0, 0.68, 0.3), goldFilament) * rim * 0.85;
+
+    gl_FragColor = vec4(color, 1.0);
+  }
+`
+
 export default function OrbitalScene() {
   const hostRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const host = hostRef.current
     if (!host) return
+
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
-    camera.position.set(0, 0, 8.2)
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' })
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100)
+    camera.position.set(0, 0, 5.4)
+
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance',
+    })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6))
     renderer.setClearColor(0x000000, 0)
     host.appendChild(renderer.domElement)
 
     const core = new THREE.Group()
     scene.add(core)
-    const glowCanvas = document.createElement('canvas')
-    glowCanvas.width = 256; glowCanvas.height = 256
-    const ctx = glowCanvas.getContext('2d')
-    if (ctx) {
-      const gradient = ctx.createRadialGradient(128, 128, 5, 128, 128, 124)
-      gradient.addColorStop(0, 'rgba(204,187,255,.48)')
-      gradient.addColorStop(.3, 'rgba(132,103,255,.24)')
-      gradient.addColorStop(.68, 'rgba(81,59,190,.07)')
-      gradient.addColorStop(1, 'rgba(81,59,190,0)')
-      ctx.fillStyle = gradient; ctx.fillRect(0, 0, 256, 256)
-    }
-    const glowTexture = new THREE.CanvasTexture(glowCanvas)
-    const aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }))
-    aura.scale.set(5.6, 5.6, 1); core.add(aura)
 
-    // A smooth, luminous sphere replaces the previous polygonal wireframe geometry.
-    const shell = new THREE.Mesh(
-      new THREE.SphereGeometry(1.12, 96, 96),
-      new THREE.MeshPhysicalMaterial({ color: 0x7968d8, roughness: .22, metalness: .38, transparent: true, opacity: .78, clearcoat: 1, clearcoatRoughness: .18 })
+    const glowCanvas = document.createElement('canvas')
+    glowCanvas.width = 256
+    glowCanvas.height = 256
+    const context = glowCanvas.getContext('2d')
+    if (context) {
+      const gradient = context.createRadialGradient(128, 128, 4, 128, 128, 124)
+      gradient.addColorStop(0, 'rgba(190,155,255,.58)')
+      gradient.addColorStop(0.34, 'rgba(124,78,255,.28)')
+      gradient.addColorStop(0.7, 'rgba(80,48,190,.09)')
+      gradient.addColorStop(1, 'rgba(80,48,190,0)')
+      context.fillStyle = gradient
+      context.fillRect(0, 0, 256, 256)
+    }
+
+    const glowTexture = new THREE.CanvasTexture(glowCanvas)
+    const aura = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTexture,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }))
+    aura.scale.set(4.7, 4.7, 1)
+    core.add(aura)
+
+    const energyMaterial = new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 } },
+      vertexShader,
+      fragmentShader,
+    })
+    const energySphere = new THREE.Mesh(
+      new THREE.SphereGeometry(1.18, 128, 128),
+      energyMaterial,
     )
-    core.add(shell)
-    const inner = new THREE.Mesh(
-      new THREE.SphereGeometry(.83, 72, 72),
-      new THREE.MeshBasicMaterial({ color: 0x372b83, transparent: true, opacity: .36 })
-    )
-    core.add(inner)
-    const heart = new THREE.Mesh(
-      new THREE.SphereGeometry(.35, 48, 48),
-      new THREE.MeshBasicMaterial({ color: 0xc5a7ff, transparent: true, opacity: .72 })
-    )
+    core.add(energySphere)
+
+    const heartMaterial = new THREE.MeshBasicMaterial({
+      color: 0xc6a6ff,
+      transparent: true,
+      opacity: 0.16,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+    const heart = new THREE.Mesh(new THREE.SphereGeometry(0.66, 64, 64), heartMaterial)
     core.add(heart)
 
-    // Soft curved bands sit close to the sphere, like layered energy currents.
-    const bands: THREE.Mesh[] = []
-    const bandSpecs = [
-      { radius: 1.2, tube: .035, color: 0xe3c47e, opacity: .88, tilt: [.9, .15, .2] },
-      { radius: 1.28, tube: .018, color: 0xa99aff, opacity: .62, tilt: [1.25, .4, -.55] },
-      { radius: 1.34, tube: .012, color: 0xe5d5a8, opacity: .42, tilt: [.25, 1.1, .8] },
-    ]
-    bandSpecs.forEach((spec) => {
-      const band = new THREE.Mesh(
-        new THREE.TorusGeometry(spec.radius, spec.tube, 12, 240),
-        new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: spec.opacity })
-      )
-      band.rotation.set(spec.tilt[0], spec.tilt[1], spec.tilt[2])
-      core.add(band); bands.push(band)
-    })
-
-    const starsGeometry = new THREE.BufferGeometry()
-    const positions = new Float32Array(260 * 3)
-    for (let i = 0; i < 260; i++) {
-      const radius = 2.5 + Math.random() * 4.2
-      const theta = Math.random() * Math.PI * 2
-      const phi = Math.acos(2 * Math.random() - 1)
-      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta)
-      positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta)
-      positions[i * 3 + 2] = radius * Math.cos(phi)
-    }
-    starsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    const stars = new THREE.Points(starsGeometry, new THREE.PointsMaterial({ color: 0xbab0ff, size: .018, transparent: true, opacity: .58 }))
-    scene.add(stars)
-
     const resize = () => {
-      const width = Math.max(host.clientWidth, 1), height = Math.max(host.clientHeight, 1)
-      camera.aspect = width / height; camera.updateProjectionMatrix(); renderer.setSize(width, height, false)
+      const width = Math.max(host.clientWidth, 1)
+      const height = Math.max(host.clientHeight, 1)
+      camera.aspect = width / height
+      camera.updateProjectionMatrix()
+      renderer.setSize(width, height, false)
     }
     resize()
-    const observer = new ResizeObserver(resize); observer.observe(host)
+
+    const observer = new ResizeObserver(resize)
+    observer.observe(host)
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const clock = new THREE.Clock()
     let frame = 0
+
     const animate = () => {
       frame = requestAnimationFrame(animate)
+      const elapsed = clock.getElapsedTime()
+      energyMaterial.uniforms.uTime.value = reducedMotion ? 0 : elapsed
       if (!reducedMotion) {
-        core.rotation.y += .0012
-        core.rotation.x = Math.sin(performance.now() * .00022) * .035
-        bands.forEach((band, bandIndex) => { band.rotation.z += bandIndex === 0 ? .0018 : bandIndex === 1 ? -.0011 : .0007 })
-        heart.scale.setScalar(1 + Math.sin(performance.now() * .0017) * .045)
-        stars.rotation.y -= .00006
+        core.rotation.y = Math.sin(elapsed * 0.16) * 0.12
+        core.rotation.x = Math.sin(elapsed * 0.2) * 0.07
+        heart.scale.setScalar(1 + Math.sin(elapsed * 1.1) * 0.035)
       }
       renderer.render(scene, camera)
     }
     animate()
+
     return () => {
-      cancelAnimationFrame(frame); observer.disconnect()
-      scene.traverse((object) => {
-        if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
-          object.geometry.dispose()
-          const material = object.material
-          if (Array.isArray(material)) material.forEach((item) => item.dispose())
-          else material.dispose()
-        }
-        if (object instanceof THREE.Sprite) object.material.dispose()
-      })
-      glowTexture.dispose(); renderer.dispose(); renderer.domElement.remove()
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      energySphere.geometry.dispose()
+      energyMaterial.dispose()
+      heart.geometry.dispose()
+      heartMaterial.dispose()
+      aura.material.dispose()
+      glowTexture.dispose()
+      renderer.dispose()
+      renderer.domElement.remove()
     }
   }, [])
 
-  return <div className="orbital-scene" ref={hostRef} aria-label="WAYNOVA smooth spherical intelligence core" role="img" />
+  return <div className="orbital-scene" ref={hostRef} aria-label="WAYNOVA organic purple and gold energy core" role="img" />
 }
