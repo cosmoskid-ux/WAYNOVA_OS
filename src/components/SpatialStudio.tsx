@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import {
-  ArrowLeft, ArrowDownToLine, AudioLines, Bookmark, Building2, ChevronDown,
-  CircleHelp, Compass, Eye, EyeOff, Focus, Globe2, History, Layers3,
+  ArrowLeft, AudioLines, Bookmark, Building2,
+  CircleHelp, Compass, Eye, Focus, Globe2, History, Layers3,
   Mic, Minus, Plus, RotateCcw, RotateCw, Send, Sparkles, SquareStack,
   Undo2, Redo2, WandSparkles, X
 } from 'lucide-react'
