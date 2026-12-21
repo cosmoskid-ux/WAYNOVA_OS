@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useMemo, useRef, useState, type FormEvent, type PointerEvent } from 'react'
 import {
   ArrowLeft, AudioLines, Bookmark, Building2,
   CircleHelp, Compass, Eye, Focus, Globe2, History, Layers3,
@@ -29,10 +29,11 @@ export default function SpatialStudio({ onClose }: { onClose: () => void }) {
   const [layersOpen, setLayersOpen] = useState(false)
   const [notice, setNotice] = useState('Your creative space is ready. Describe a world to begin.')
   const [saved, setSaved] = useState(false)
+  const dragStart = useRef<{ x: number; rotation: number } | null>(null)
 
   const buildings = useMemo(() => Array.from({ length: 15 }, (_, i) => ({
-    x: 55 + (i % 5) * 43 + (Math.floor(i / 5) % 2) * 12,
-    y: 85 + Math.floor(i / 5) * 34,
+    x: 7 + (i % 5) * 19 + (Math.floor(i / 5) % 2) * 5,
+    y: 12 + Math.floor(i / 5) * 29,
     h: 18 + ((i * 17) % 35),
     w: 17 + ((i * 7) % 10),
   })), [])
@@ -53,6 +54,18 @@ export default function SpatialStudio({ onClose }: { onClose: () => void }) {
     setCommand('')
     setVoiceMode(false)
   }
+
+  function startRotate(event: PointerEvent<HTMLDivElement>) {
+    dragStart.current = { x: event.clientX, rotation }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function rotatePreview(event: PointerEvent<HTMLDivElement>) {
+    if (!dragStart.current) return
+    setRotation((dragStart.current.rotation + (event.clientX - dragStart.current.x) * 0.45 + 360) % 360)
+  }
+
+  function stopRotate() { dragStart.current = null }
 
   function changeView(next: 'aerial' | 'walk') {
     setView(next)
@@ -90,7 +103,7 @@ export default function SpatialStudio({ onClose }: { onClose: () => void }) {
           <div className="scene-stars"/>
           <div className="scene-sun"/>
           <div className="scene-mountains"><i/><i/><i/></div>
-          <div className="scene-ground" style={{ transform: `scale(${zoom}) rotate(${rotation}deg)` }}>
+          <div className="scene-ground" onPointerDown={startRotate} onPointerMove={rotatePreview} onPointerUp={stopRotate} onPointerCancel={stopRotate} style={{ transform: view === "walk" ? `perspective(400px) rotateX(12deg) scale(${zoom * 1.65}) translateY(12%) rotate(${rotation}deg)` : `perspective(560px) rotateX(57deg) scale(${zoom}) rotate(${rotation}deg)` }}>
             {layers.terrain && <div className="scene-contours"/>}
             {layers.roads && <div className="scene-road scene-road-one"/>}
             {layers.roads && <div className="scene-road scene-road-two"/>}
