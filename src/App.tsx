@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type CSSProperties } from 'react'
 import { Activity, BookOpen, Boxes, BrainCircuit, Compass, Cpu, Globe2, Layers3, Mic, Search, Send, Settings2, ShieldCheck, Sparkles, Workflow, ArrowLeft, X } from 'lucide-react'
 import OrbitalScene from './components/OrbitalScene'
 
@@ -77,7 +77,7 @@ export default function App() {
             <button
               key={name}
               className="home-tile"
-              style={{ '--tile-index': index } as React.CSSProperties}
+              style={{ '--tile-index': index } as CSSProperties}
               tabIndex={tilesVisible ? 0 : -1}
               onClick={(event) => {
                 event.stopPropagation()
