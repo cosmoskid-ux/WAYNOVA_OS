@@ -89,3 +89,27 @@
   .dock-footer { margin-top: 7px; gap: 8px; }
   .dock-footer span { font-size: 5px; }
 }
+
+
+/* Compact phone opening: centre the energy core in the upper area and reserve
+   clear space below for future primary actions. */
+@media (max-width: 560px) {
+  .core-entry {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 22svh;
+    place-items: center;
+  }
+  .core-entry .orbital-scene {
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    width: min(70vw, 42svh, 400px);
+    height: min(70vw, 42svh, 400px);
+  }
+  .core-entry .entry-aura {
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    width: min(82vw, 48svh, 460px);
+  }
+}
