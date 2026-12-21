@@ -28,6 +28,10 @@ export default function App() {
     setCommand('')
   }
 
+  if (departmentOpen && (activeModule.name === 'Spatial Studio' || activeModule.name === 'Earth Intelligence')) {
+    return <SpatialStudio onClose={() => { setDepartmentOpen(false); setTilesVisible(false) }} />
+  }
+
   if (departmentOpen) {
     const DepartmentIcon = activeModule.icon
     return (
