@@ -359,3 +359,41 @@
   .home-screen.tiles-visible .home-tile:nth-child(7) { offset-distance: 75%; }
   .home-screen.tiles-visible .home-tile:nth-child(8) { offset-distance: 87.5%; }
 }
+
+
+/* Reliable orbit positions: explicit percentages avoid unsupported CSS
+   multiplication inside calc(), which previously stacked the panels. */
+.home-screen.tiles-visible .home-tile:nth-child(1){--orbit-start:0%}
+.home-screen.tiles-visible .home-tile:nth-child(2){--orbit-start:12.5%}
+.home-screen.tiles-visible .home-tile:nth-child(3){--orbit-start:25%}
+.home-screen.tiles-visible .home-tile:nth-child(4){--orbit-start:37.5%}
+.home-screen.tiles-visible .home-tile:nth-child(5){--orbit-start:50%}
+.home-screen.tiles-visible .home-tile:nth-child(6){--orbit-start:62.5%}
+.home-screen.tiles-visible .home-tile:nth-child(7){--orbit-start:75%}
+.home-screen.tiles-visible .home-tile:nth-child(8){--orbit-start:87.5%}
+.home-screen.tiles-visible .home-tile{
+  offset-distance:var(--orbit-start);
+  animation-name:panel-orbit-fixed;
+}
+@keyframes panel-orbit-fixed{
+  from{offset-distance:var(--orbit-start)}
+  to{offset-distance:calc(var(--orbit-start) + 100%)}
+}
+@media(max-width:560px){
+  .home-screen.tiles-visible .home-tile{
+    width:min(116px,32vw);
+    min-height:54px;
+    offset-path:ellipse(min(39vw,145px) min(30svh,250px) at 50% 50%);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .home-screen.tiles-visible .home-tile{animation:none!important}
+  .home-screen.tiles-visible .home-tile:nth-child(1){offset-distance:0%}
+  .home-screen.tiles-visible .home-tile:nth-child(2){offset-distance:12.5%}
+  .home-screen.tiles-visible .home-tile:nth-child(3){offset-distance:25%}
+  .home-screen.tiles-visible .home-tile:nth-child(4){offset-distance:37.5%}
+  .home-screen.tiles-visible .home-tile:nth-child(5){offset-distance:50%}
+  .home-screen.tiles-visible .home-tile:nth-child(6){offset-distance:62.5%}
+  .home-screen.tiles-visible .home-tile:nth-child(7){offset-distance:75%}
+  .home-screen.tiles-visible .home-tile:nth-child(8){offset-distance:87.5%}
+}
