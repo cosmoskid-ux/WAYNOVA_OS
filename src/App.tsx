@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Activity, BookOpen, Boxes, BrainCircuit, Compass, Cpu, Globe2, Layers3, Mic, Plus, Search, Send, Settings2, ShieldCheck, Sparkles, Workflow, X } from 'lucide-react'
+import { Activity, BookOpen, Boxes, BrainCircuit, Compass, Cpu, Globe2, Layers3, Mic, Search, Send, Settings2, ShieldCheck, Sparkles, Workflow, X } from 'lucide-react'
 import OrbitalScene from './components/OrbitalScene'
 
 const modules = [
