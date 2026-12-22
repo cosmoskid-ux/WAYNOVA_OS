@@ -96,7 +96,7 @@ export default function App() {
           <header className="environment-top">
             <button className="back-to-tiles" onClick={() => { setDepartmentOpen(false) }}><ArrowLeft size={16}/> <span>WAYNOVA</span></button>
             <span className="environment-status"><i /> DEPARTMENT WORKSPACE</span>
-            <button className="close-environment" onClick={() => { setDepartmentOpen(false); setTilesVisible(false) }} aria-label="Return to core"><X size={18}/></button>
+            <button className="close-environment" onClick={() => { setDepartmentOpen(false) }} aria-label="Return to core"><X size={18}/></button>
           </header>
           <section className="department-workspace">
             <div className="department-orb"><OrbitalScene /></div>
