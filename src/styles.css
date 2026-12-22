@@ -397,3 +397,24 @@
   .home-screen.tiles-visible .home-tile:nth-child(7){offset-distance:75%}
   .home-screen.tiles-visible .home-tile:nth-child(8){offset-distance:87.5%}
 }
+
+
+/* Final home-orbit alignment: keep the core fixed at the viewport centre
+   and let the department tiles make a slow, evenly spaced revolution. */
+.home-screen .home-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
+.home-screen.tiles-visible .home-tile {
+  animation-duration: 90s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-screen.tiles-visible .home-tile {
+    animation: none !important;
+  }
+}
