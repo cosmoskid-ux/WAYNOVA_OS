@@ -714,3 +714,35 @@
   .intelligence-screen .intelligence-node,
   .intelligence-screen .intelligence-node::after{animation:none!important}
 }
+
+
+/* Performance pass: keep the energy effect, but avoid repeated expensive paint effects. */
+.intelligence-screen .intelligence-node {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: none;
+  box-shadow: 0 0 14px rgba(42,157,219,.07), inset 0 1px rgba(255,255,255,.04);
+}
+.intelligence-screen .intelligence-node::after {
+  border-color: rgba(113,218,255,0);
+  box-shadow: none;
+  animation: tile-energy-halo-lite 7s ease-out infinite;
+}
+.intelligence-screen .node-1::after { animation-delay: .55s; }
+.intelligence-screen .node-2::after { animation-delay: .28s; }
+.intelligence-screen .node-3::after { animation-delay: .55s; }
+.intelligence-screen .node-4::after,
+.intelligence-screen .node-5::after { animation-delay: .4s; }
+.intelligence-screen .node-6::after,
+.intelligence-screen .node-8::after { animation-delay: .55s; }
+.intelligence-screen .node-7::after { animation-delay: .28s; }
+@keyframes tile-energy-halo-lite {
+  0%, 8%, 100% { opacity: 0; transform: scale(.98); border-color: rgba(113,218,255,0); }
+  13% { opacity: .72; transform: scale(1.025); border-color: rgba(113,218,255,.72); }
+  25% { opacity: 0; transform: scale(1.06); border-color: rgba(113,218,255,0); }
+}
+.intelligence-screen .link-nodes { filter: none; }
+.intelligence-screen .energy-streams { filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .intelligence-screen .intelligence-node::after { animation: none !important; }
+}
