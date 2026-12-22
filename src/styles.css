@@ -533,3 +533,49 @@
     gap:5px;
   }
 }
+
+
+/* Full-screen Intelligence Space preview */
+.intelligence-screen{max-width:1500px;width:100%;margin:0 auto}
+.intelligence-screen .environment-top{flex:0 0 62px}
+.intelligence-screen .environment-status{color:#c2b3ed}
+.intelligence-screen .environment-status i{background:#b99cff;box-shadow:0 0 10px #a98cff}
+.intelligence-conversation{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+.intelligence-glow{position:absolute;width:min(76vw,680px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(126,94,220,.18),rgba(85,63,157,.08) 42%,transparent 70%);filter:blur(18px)}
+.intelligence-welcome{position:relative;z-index:1;width:min(560px,92%);text-align:center;animation:tile-expand .6s cubic-bezier(.2,.8,.2,1) both}
+.intelligence-mark{position:relative;width:76px;height:76px;margin:0 auto 25px;display:grid;place-items:center;border:1px solid rgba(223,194,126,.38);border-radius:24px;color:#e4cb8e;background:linear-gradient(145deg,rgba(164,133,245,.17),rgba(223,194,126,.08));box-shadow:0 0 55px rgba(145,111,230,.19),inset 0 0 25px rgba(223,194,126,.07)}
+.intelligence-mark span{position:absolute;right:8px;bottom:8px;width:7px;height:7px;border-radius:50%;background:#b89cff;box-shadow:0 0 10px #b89cff}
+.intelligence-eyebrow{font:8px var(--mono);letter-spacing:2.2px;color:#c1a9ee}
+.intelligence-welcome h1{margin:14px 0 10px;font:600 clamp(27px,5vw,43px) var(--heading);letter-spacing:-.8px;color:#f4f0ff}
+.intelligence-description{margin:0 auto;color:#9b9bb4;font-size:13px;line-height:1.7}
+.intelligence-capabilities{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+.intelligence-capabilities span{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(168,154,255,.17);border-radius:30px;background:rgba(19,19,40,.58);font:7px var(--mono);letter-spacing:1px;color:#c4b9e5}
+.intelligence-capabilities svg{color:#dfc27e}
+.intelligence-input-area{width:min(780px,100%);margin:0 auto;flex:0 0 auto;padding:0 0 8px}
+.intelligence-connection{display:flex;align-items:center;gap:8px;margin:0 0 10px 4px;font:7px var(--mono);letter-spacing:1px;color:#8589a2}
+.intelligence-connection>span{width:6px;height:6px;border-radius:50%;background:#d9b76e;box-shadow:0 0 8px rgba(217,183,110,.7)}
+.intelligence-connection b{margin-left:auto;color:#d9b76e;font-weight:500}
+.intelligence-prompt{height:58px;display:flex;align-items:center;gap:10px;padding:0 10px 0 18px;border:1px solid rgba(168,154,255,.3);border-radius:13px;background:rgba(15,17,34,.92);box-shadow:0 15px 45px rgba(0,0,0,.28),0 0 28px rgba(145,111,230,.07)}
+.intelligence-prompt input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f0effa;font-size:12px}
+.intelligence-prompt input::placeholder{color:#777d97}
+.intelligence-prompt .voice-button,.intelligence-prompt .send-button{width:36px;height:36px}
+.intelligence-notice{display:flex;align-items:center;gap:7px;margin:9px 2px;color:#d9b76e;font-size:10px}
+.intelligence-disclaimer{text-align:center;margin:10px 0 0;color:#747891;font-size:8px;letter-spacing:.2px}
+@media(max-width:600px){
+ .intelligence-screen .environment-top{height:50px;min-height:50px;flex-basis:50px}
+ .intelligence-screen .environment-status{font-size:6px}
+ .intelligence-mark{width:62px;height:62px;margin-bottom:21px;border-radius:20px}
+ .intelligence-mark svg{width:25px;height:25px}
+ .intelligence-eyebrow{font-size:6px;letter-spacing:1.5px}
+ .intelligence-welcome h1{font-size:27px}
+ .intelligence-description{max-width:290px;font-size:11px}
+ .intelligence-capabilities{gap:6px;margin-top:22px}
+ .intelligence-capabilities span{padding:8px 9px;font-size:6px}
+ .intelligence-input-area{padding-bottom:5px}
+ .intelligence-prompt{height:49px;gap:6px;padding:0 7px 0 12px}
+ .intelligence-prompt input{font-size:10px}
+ .intelligence-prompt input::placeholder{font-size:9px}
+ .intelligence-prompt .voice-button,.intelligence-prompt .send-button{width:30px;height:30px}
+ .intelligence-disclaimer{font-size:7px;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){.intelligence-welcome{animation:none}}
