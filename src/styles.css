@@ -588,8 +588,10 @@
 .intelligence-screen .environment-status{font-size:8px;letter-spacing:1.5px}
 .intelligence-map{position:relative;flex:1;min-height:0;width:100%;max-width:1500px;margin:0 auto;overflow:hidden}
 .intelligence-links{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
-.link-lines{fill:none;stroke:rgba(83,196,255,.78);stroke-width:1.5;stroke-dasharray:7 7;stroke-linecap:round}
+.link-lines{fill:none;stroke:rgba(76,184,255,.3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.energy-streams{fill:none;stroke:url(#energy-flow);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34 1200;stroke-dashoffset:0;animation:energy-current 7s linear infinite;opacity:.95}
 .link-nodes{fill:#8be5ff;filter:drop-shadow(0 0 7px #54c9ff)}
+@keyframes energy-current{to{stroke-dashoffset:-1234}}
 .intelligence-node-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr minmax(180px,1fr) 1fr;grid-template-rows:1fr minmax(110px,1.1fr) 1fr;gap:clamp(8px,1.5vw,22px);align-items:center;justify-items:stretch;padding:clamp(8px,1.5vw,20px) 0}
 .intelligence-node{position:relative;z-index:1;width:min(100%,260px);min-width:0;min-height:62px;justify-self:center;display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;border:1px solid rgba(89,185,231,.28);border-radius:10px;background:linear-gradient(135deg,rgba(11,28,48,.94),rgba(13,16,37,.94));box-shadow:0 0 22px rgba(42,157,219,.08),inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(12px);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
 .intelligence-node:hover,.intelligence-node:focus-visible{border-color:rgba(106,218,255,.8);box-shadow:0 0 25px rgba(56,174,235,.2);transform:translateY(-2px)}
