@@ -44,13 +44,12 @@ export default function App() {
           <section className="intelligence-map" aria-label="WAYNOVA connected intelligence systems">
             <svg className="intelligence-links" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <filter id="link-glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                 <linearGradient id="energy-flow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#6b8cff"/><stop offset="50%" stopColor="#8be5ff"/><stop offset="100%" stopColor="#c2a7ff"/></linearGradient>
               </defs>
               <g className="link-lines">
                 <path d="M500 300 C410 245 285 155 166 100 M500 300 C500 245 500 165 500 100 M500 300 C590 245 715 155 833 100 M500 300 C390 300 270 300 166 300 M500 300 C610 300 730 300 833 300 M500 300 C410 355 285 445 166 500 M500 300 C500 355 500 435 500 500 M500 300 C590 355 715 445 833 500"/>
               </g>
-              <g className="energy-streams" filter="url(#link-glow)">
+              <g className="energy-streams">
                 <path d="M500 300 C410 245 285 155 166 100 M500 300 C500 245 500 165 500 100 M500 300 C590 245 715 155 833 100 M500 300 C390 300 270 300 166 300 M500 300 C610 300 730 300 833 300 M500 300 C410 355 285 445 166 500 M500 300 C500 355 500 435 500 500 M500 300 C590 355 715 445 833 500"/>
               </g>
               <g className="link-nodes">
