@@ -627,3 +627,47 @@
   .intelligence-screen .intelligence-input-area{padding-bottom:2px}
 }
 @media(prefers-reduced-motion:reduce){.intelligence-node{transition:none}}
+
+
+/* Intelligence Space: compact square system tiles. */
+.intelligence-screen .intelligence-node{
+  width:min(100%,clamp(82px,11vw,126px));
+  aspect-ratio:1 / 1;
+  height:auto;
+  min-height:0;
+  padding:10px 7px 8px;
+  gap:7px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:12px;
+}
+.intelligence-screen .intelligence-node-icon{
+  width:30px;height:30px;flex:0 0 30px;border-radius:8px;
+}
+.intelligence-screen .intelligence-node-icon svg{width:16px;height:16px}
+.intelligence-screen .intelligence-node-copy{
+  width:100%;justify-items:center;gap:3px;
+}
+.intelligence-screen .intelligence-node-copy b{
+  font-size:9px;line-height:1.25;white-space:normal;
+}
+.intelligence-screen .intelligence-node-copy small{
+  max-width:100%;font-size:7px;line-height:1.25;white-space:normal;
+}
+.intelligence-screen .intelligence-node-state{
+  top:5px;right:6px;font-size:4px;letter-spacing:.35px;
+}
+@media(orientation:landscape) and (max-height:520px){
+  .intelligence-screen .intelligence-node{
+    width:min(100%,clamp(72px,10vw,100px));
+    padding:7px 5px 6px;
+    gap:5px;
+    border-radius:9px;
+  }
+  .intelligence-screen .intelligence-node-icon{width:25px;height:25px;flex-basis:25px}
+  .intelligence-screen .intelligence-node-icon svg{width:13px;height:13px}
+  .intelligence-screen .intelligence-node-copy b{font-size:8px}
+  .intelligence-screen .intelligence-node-copy small{font-size:6px}
+}
