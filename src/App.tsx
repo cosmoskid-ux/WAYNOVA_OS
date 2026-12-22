@@ -36,34 +36,50 @@ export default function App() {
     return (
       <main className="waynova department-mode intelligence-mode">
         <div className="department-screen intelligence-screen">
-          <header className="environment-top">
+          <header className="environment-top intelligence-topbar">
             <button className="back-to-tiles" onClick={() => { setDepartmentOpen(false); setTilesVisible(false) }}><ArrowLeft size={16}/> <span>WAYNOVA</span></button>
-            <span className="environment-status"><i /> INTELLIGENCE SPACE</span>
+            <span className="environment-status"><i /> INTELLIGENCE NETWORK · ONLINE</span>
             <button className="close-environment" onClick={() => { setDepartmentOpen(false); setTilesVisible(false) }} aria-label="Return to home"><X size={18}/></button>
           </header>
-          <section className="intelligence-conversation">
-            <div className="intelligence-glow"/>
-            <div className="intelligence-welcome">
-              <div className="intelligence-mark"><BrainCircuit size={30}/><span/></div>
-              <p className="intelligence-eyebrow">WAYNOVA · INTELLIGENCE CORE</p>
-              <h1>Your space to think bigger.</h1>
-              <p className="intelligence-description">A place for questions, ideas, research and meaningful work.</p>
-              <div className="intelligence-capabilities">
-                <span><Sparkles size={13}/> REASON</span>
-                <span><Compass size={13}/> EXPLORE</span>
-                <span><BookOpen size={13}/> LEARN</span>
+          <section className="intelligence-map" aria-label="WAYNOVA connected intelligence systems">
+            <svg className="intelligence-links" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <filter id="link-glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g className="link-lines" filter="url(#link-glow)">
+                <path d="M500 300 L166 100 M500 300 L500 100 M500 300 L833 100 M500 300 L166 300 M500 300 L833 300 M500 300 L166 500 M500 300 L500 500 M500 300 L833 500"/>
+              </g>
+              <g className="link-nodes">
+                <circle cx="166" cy="100" r="5"/><circle cx="500" cy="100" r="5"/><circle cx="833" cy="100" r="5"/>
+                <circle cx="166" cy="300" r="5"/><circle cx="833" cy="300" r="5"/>
+                <circle cx="166" cy="500" r="5"/><circle cx="500" cy="500" r="5"/><circle cx="833" cy="500" r="5"/>
+              </g>
+            </svg>
+            <div className="intelligence-node-grid">
+              {modules.slice(1).map(({ name, detail, icon: Icon }, index) => (
+                <button key={name} className={`intelligence-node node-${index + 1}`} onClick={() => { setActiveModule(modules[index + 1]); setDepartmentOpen(true) }}>
+                  <span className="intelligence-node-icon"><Icon size={18}/></span>
+                  <span className="intelligence-node-copy"><b>{name}</b><small>{detail}</small></span>
+                  <span className="intelligence-node-state">CONNECTED</span>
+                </button>
+              ))}
+              <div className="intelligence-hub">
+                <div className="intelligence-hub-orb"><OrbitalScene/></div>
+                <span className="intelligence-hub-label">WAYNOVA</span>
+                <b>INTELLIGENCE CORE</b>
+                <small>Central orchestration</small>
               </div>
             </div>
+            <div className="intelligence-map-caption"><span/> SYSTEMS MAP <i>8 DOMAINS · 1 CORE</i></div>
           </section>
           <section className="intelligence-input-area">
-            <div className="intelligence-connection"><span/> INTERFACE PREVIEW <b>AI NOT CONNECTED</b></div>
+            <div className="intelligence-connection"><span/> OPERATOR CONSOLE <b>AI CONNECTION COMING LATER</b></div>
             <form className="intelligence-prompt" onSubmit={submitCommand}>
-              <input value={command} onChange={(event) => setCommand(event.target.value)} placeholder="Ask WAYNOVA anything…" aria-label="Write a message to WAYNOVA"/>
+              <input value={command} onChange={(event) => setCommand(event.target.value)} placeholder="Give WAYNOVA a task, question or idea…" aria-label="Write a command to WAYNOVA"/>
               <button type="button" className="voice-button" aria-label="Voice input coming later"><Mic size={17}/></button>
-              <button type="submit" className="send-button" aria-label="Send message"><Send size={16}/></button>
+              <button type="submit" className="send-button" aria-label="Send command"><Send size={16}/></button>
             </form>
             {notice && <p className="intelligence-notice"><Activity size={13}/>{notice}</p>}
-            <p className="intelligence-disclaimer">Your intelligence environment is taking shape. AI and memory connections come later.</p>
           </section>
         </div>
       </main>
