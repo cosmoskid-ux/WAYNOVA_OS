@@ -673,3 +673,44 @@
   .intelligence-screen .intelligence-node-copy b{font-size:8px}
   .intelligence-screen .intelligence-node-copy small{font-size:6px}
 }
+
+/* Let each Intelligence Space tile visibly receive the energy current. */
+.intelligence-screen .intelligence-node{
+  isolation:isolate;
+  animation:tile-energy-receive 7s ease-out infinite;
+}
+.intelligence-screen .intelligence-node::after{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  z-index:-1;
+  border:1px solid rgba(113,218,255,0);
+  border-radius:inherit;
+  box-shadow:0 0 0 rgba(91,201,255,0);
+  opacity:0;
+  pointer-events:none;
+  animation:tile-energy-halo 7s ease-out infinite;
+}
+.intelligence-screen .node-1{animation-delay:.55s}
+.intelligence-screen .node-2{animation-delay:.28s}
+.intelligence-screen .node-3{animation-delay:.55s}
+.intelligence-screen .node-4{animation-delay:.4s}
+.intelligence-screen .node-5{animation-delay:.4s}
+.intelligence-screen .node-6{animation-delay:.55s}
+.intelligence-screen .node-7{animation-delay:.28s}
+.intelligence-screen .node-8{animation-delay:.55s}
+.intelligence-screen .intelligence-node::after{animation-delay:inherit}
+@keyframes tile-energy-receive{
+  0%,8%,100%{filter:brightness(1);box-shadow:0 0 22px rgba(42,157,219,.08),inset 0 1px rgba(255,255,255,.05)}
+  13%{filter:brightness(1.28);box-shadow:0 0 30px rgba(76,197,255,.32),inset 0 0 18px rgba(103,210,255,.16)}
+  23%{filter:brightness(1.06);box-shadow:0 0 18px rgba(42,157,219,.14),inset 0 1px rgba(255,255,255,.05)}
+}
+@keyframes tile-energy-halo{
+  0%,8%,100%{opacity:0;transform:scale(.96);border-color:rgba(113,218,255,0)}
+  13%{opacity:.9;transform:scale(1.035);border-color:rgba(113,218,255,.8);box-shadow:0 0 18px rgba(91,201,255,.42)}
+  25%{opacity:0;transform:scale(1.08);border-color:rgba(113,218,255,0);box-shadow:0 0 28px rgba(91,201,255,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .intelligence-screen .intelligence-node,
+  .intelligence-screen .intelligence-node::after{animation:none!important}
+}
