@@ -746,3 +746,47 @@
 @media (prefers-reduced-motion: reduce) {
   .intelligence-screen .intelligence-node::after { animation: none !important; }
 }
+
+
+/* Command launchpad home: departments now live only inside Intelligence Space. */
+.command-launchpad{display:flex;flex-direction:column;padding:clamp(16px,3vw,34px) clamp(18px,4vw,54px) 14px;background:radial-gradient(ellipse at 50% 43%,rgba(82,69,177,.2),transparent 36%),radial-gradient(ellipse at 12% 85%,rgba(38,108,150,.08),transparent 34%),radial-gradient(ellipse at 88% 12%,rgba(143,104,194,.08),transparent 32%),#050611}
+.launchpad-topbar{height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(177,166,231,.12)}
+.launchpad-brand{display:flex;align-items:center;gap:10px;font:800 12px var(--heading);letter-spacing:2.5px;color:#f3efff}
+.launchpad-brand-mark{width:15px;height:15px;border:1px solid var(--gold);border-radius:50%;box-shadow:0 0 15px rgba(223,194,126,.45),inset 0 0 7px rgba(223,194,126,.25)}
+.launchpad-brand small{margin-left:3px;font:7px var(--mono);letter-spacing:1.2px;color:#777d98}
+.launchpad-status{display:flex;align-items:center;gap:8px;font:7px var(--mono);letter-spacing:1px;color:#9ca4bb}
+.launchpad-status i,.launchpad-empty i{width:6px;height:6px;border-radius:50%;background:#8bcba7;box-shadow:0 0 9px rgba(139,203,167,.75)}
+.launchpad-status span{color:#565c76}
+.launchpad-hero{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 0 12px}
+.launchpad-orb-wrap{position:relative;width:min(43vw,43svh,340px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 2px}
+.launchpad-core{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;transform:none!important;width:84%!important;height:84%!important;z-index:2}
+.launchpad-core .orbital-scene{width:100%;height:100%}
+.launchpad-core .entry-aura{width:120%;filter:blur(48px);background:rgba(111,87,225,.2)}
+.launchpad-orbit{position:absolute;inset:3%;border:1px solid rgba(145,135,220,.16);border-radius:50%;pointer-events:none}
+.launchpad-orbit-one{transform:rotate(-24deg) scaleY(.62);border-color:rgba(112,199,237,.22);animation:launchpad-orbit-turn 34s linear infinite}
+.launchpad-orbit-two{inset:12%;transform:rotate(38deg) scaleY(.72);border-style:dashed;border-color:rgba(223,194,126,.18);animation:launchpad-orbit-turn 48s linear infinite reverse}
+.launchpad-orbit::after{content:"";position:absolute;left:14%;top:13%;width:5px;height:5px;border-radius:50%;background:#8be5ff;box-shadow:0 0 12px #8be5ff}
+@keyframes launchpad-orbit-turn{to{rotate:360deg}}
+.launchpad-eyebrow{margin:0 0 10px;font:7px var(--mono);letter-spacing:2.1px;color:#b9a6e8}
+.launchpad-hero h1{margin:0;font:600 clamp(25px,4vw,42px) var(--heading);letter-spacing:-1.2px;color:#f4f0ff}
+.launchpad-subtitle{margin:9px 0 18px;font-size:11px;letter-spacing:.15px;color:#9295ae}
+.launchpad-enter{height:36px;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid rgba(223,194,126,.38);border-radius:6px;background:linear-gradient(110deg,rgba(223,194,126,.12),rgba(145,128,245,.1));color:#e5d2a1;font:7px var(--mono);letter-spacing:1.1px;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+.launchpad-enter svg{transform:rotate(180deg)}
+.launchpad-enter:hover{border-color:rgba(223,194,126,.7);background:rgba(223,194,126,.16);box-shadow:0 0 22px rgba(223,194,126,.1)}
+.launchpad-bottom{width:min(650px,100%);margin:0 auto;flex:0 0 auto}
+.launchpad-activity{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.launchpad-section-label{display:flex;align-items:center;gap:7px;font:7px var(--mono);letter-spacing:1.2px;color:#a99ed0}
+.launchpad-section-label svg{color:#bda6f4}
+.launchpad-empty{display:flex;align-items:center;gap:7px;font-size:8px;color:#777e98}
+.launchpad-empty i{width:5px;height:5px}
+.launchpad-command{height:48px;display:flex;align-items:center;gap:10px;padding:0 9px 0 13px;border:1px solid rgba(168,154,255,.23);border-radius:9px;background:rgba(14,16,34,.82);box-shadow:0 12px 34px rgba(0,0,0,.2)}
+.launchpad-command-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:7px;color:#c0b2ff;background:rgba(145,128,245,.12)}
+.launchpad-command input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f0effa;font-size:10px}
+.launchpad-command input::placeholder{color:#777d97}
+.launchpad-command button{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(223,194,126,.35);border-radius:7px;background:rgba(223,194,126,.1);color:#e7cb8b;cursor:pointer}
+.launchpad-notice{display:flex;align-items:center;gap:7px;margin:7px 2px 0;color:var(--gold);font-size:9px}
+.launchpad-footer{height:25px;flex:0 0 25px;display:flex;align-items:end;justify-content:space-between;font:6px var(--mono);letter-spacing:1.2px;color:#565c76}
+.launchpad-footer b{color:var(--gold);font-size:9px}
+@media(max-width:600px){.command-launchpad{padding:12px 13px 10px}.launchpad-topbar{height:36px;flex-basis:36px}.launchpad-brand{font-size:10px;gap:7px;letter-spacing:1.8px}.launchpad-brand small{font-size:6px;letter-spacing:.7px}.launchpad-status{font-size:6px;gap:5px;letter-spacing:.5px}.launchpad-orb-wrap{width:min(66vw,34svh,250px);margin-bottom:0}.launchpad-eyebrow{font-size:6px;letter-spacing:1.4px;margin-bottom:8px}.launchpad-hero h1{font-size:27px}.launchpad-subtitle{font-size:9px;margin:7px 0 15px}.launchpad-enter{height:34px;font-size:6px}.launchpad-activity{margin-bottom:8px}.launchpad-section-label{font-size:6px}.launchpad-empty{font-size:7px}.launchpad-command{height:44px;padding-left:9px;gap:7px}.launchpad-command input{font-size:9px}.launchpad-command input::placeholder{font-size:8px}.launchpad-footer{font-size:5px;height:20px;flex-basis:20px}}
+@media(max-height:430px) and (orientation:landscape){.launchpad-orb-wrap{width:min(33vw,38svh,210px)}.launchpad-hero h1{font-size:25px}.launchpad-subtitle{margin:5px 0 9px}.launchpad-enter{height:30px}.launchpad-bottom{width:min(560px,85%)}.launchpad-command{height:39px}}
+@media(prefers-reduced-motion:reduce){.launchpad-orbit{animation:none!important}.launchpad-enter{transition:none}}
