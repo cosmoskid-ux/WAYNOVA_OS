@@ -69,7 +69,7 @@ export default function OrbitalScene() {
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
+        antialias: false,
         powerPreference: 'high-performance',
       })
     } catch (error) {
@@ -77,7 +77,8 @@ export default function OrbitalScene() {
       host.classList.add('orbital-fallback')
       return () => host.classList.remove('orbital-fallback')
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6))
+    const isMobile = window.matchMedia('(max-width: 700px)').matches
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.1 : 1.35))
     renderer.setClearColor(0x000000, 0)
     host.appendChild(renderer.domElement)
     const handleContextLost = (event: Event) => {
@@ -121,7 +122,7 @@ export default function OrbitalScene() {
       fragmentShader,
     })
     const energySphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.18, 128, 128),
+      new THREE.SphereGeometry(1.18, 80, 80),
       energyMaterial,
     )
     core.add(energySphere)
@@ -133,7 +134,7 @@ export default function OrbitalScene() {
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
-    const heart = new THREE.Mesh(new THREE.SphereGeometry(0.66, 64, 64), heartMaterial)
+    const heart = new THREE.Mesh(new THREE.SphereGeometry(0.66, 40, 40), heartMaterial)
     core.add(heart)
 
     const resize = () => {
@@ -152,8 +153,13 @@ export default function OrbitalScene() {
     const clock = new THREE.Clock()
     let frame = 0
 
-    const animate = () => {
+    let lastRender = 0
+    const targetFrameMs = isMobile ? 1000 / 40 : 1000 / 55
+    const animate = (now: number) => {
       frame = requestAnimationFrame(animate)
+      if (document.hidden) return
+      if (now - lastRender < targetFrameMs) return
+      lastRender = now
       const elapsed = clock.getElapsedTime()
       energyMaterial.uniforms.uTime.value = reducedMotion ? 0 : elapsed
       if (!reducedMotion) {
@@ -163,9 +169,18 @@ export default function OrbitalScene() {
       }
       renderer.render(scene, camera)
     }
-    animate()
+    frame = requestAnimationFrame(animate)
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        lastRender = 0
+        cancelAnimationFrame(frame)
+        frame = requestAnimationFrame(animate)
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
 
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
       cancelAnimationFrame(frame)
       observer.disconnect()
       energySphere.geometry.dispose()
