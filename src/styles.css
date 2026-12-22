@@ -579,3 +579,51 @@
  .intelligence-disclaimer{font-size:7px;line-height:1.5}
 }
 @media(prefers-reduced-motion:reduce){.intelligence-welcome{animation:none}}
+
+
+/* Landscape-first spatial Intelligence Space, inspired by the supplied AETUNE systems map. */
+.intelligence-mode{height:100svh;min-height:0;overflow:hidden}
+.intelligence-screen{height:100%;padding:0 clamp(14px,2.5vw,38px) 10px;display:flex;flex-direction:column;gap:0}
+.intelligence-screen .intelligence-topbar{height:48px;min-height:48px;flex:0 0 48px}
+.intelligence-screen .environment-status{font-size:8px;letter-spacing:1.5px}
+.intelligence-map{position:relative;flex:1;min-height:0;width:100%;max-width:1500px;margin:0 auto;overflow:hidden}
+.intelligence-links{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.link-lines{fill:none;stroke:rgba(83,196,255,.78);stroke-width:1.5;stroke-dasharray:7 7;stroke-linecap:round}
+.link-nodes{fill:#8be5ff;filter:drop-shadow(0 0 7px #54c9ff)}
+.intelligence-node-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr minmax(180px,1fr) 1fr;grid-template-rows:1fr minmax(110px,1.1fr) 1fr;gap:clamp(8px,1.5vw,22px);align-items:center;justify-items:stretch;padding:clamp(8px,1.5vw,20px) 0}
+.intelligence-node{position:relative;z-index:1;width:min(100%,260px);min-width:0;min-height:62px;justify-self:center;display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;border:1px solid rgba(89,185,231,.28);border-radius:10px;background:linear-gradient(135deg,rgba(11,28,48,.94),rgba(13,16,37,.94));box-shadow:0 0 22px rgba(42,157,219,.08),inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(12px);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.intelligence-node:hover,.intelligence-node:focus-visible{border-color:rgba(106,218,255,.8);box-shadow:0 0 25px rgba(56,174,235,.2);transform:translateY(-2px)}
+.node-1{grid-column:1;grid-row:1}.node-2{grid-column:2;grid-row:1}.node-3{grid-column:3;grid-row:1}
+.node-4{grid-column:1;grid-row:2}.node-5{grid-column:3;grid-row:2}
+.node-6{grid-column:1;grid-row:3}.node-7{grid-column:2;grid-row:3}.node-8{grid-column:3;grid-row:3}
+.intelligence-node-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(100,192,255,.3);border-radius:9px;color:#9bdfff;background:rgba(65,145,207,.12)}
+.intelligence-node-copy{display:grid;gap:4px;min-width:0}.intelligence-node-copy b{font:600 10px var(--heading);color:#f0f4ff}.intelligence-node-copy small{font-size:8px;color:#9baec4;white-space:nowrap}
+.intelligence-node-state{position:absolute;right:9px;top:7px;font:5px var(--mono);letter-spacing:.7px;color:#72c9e8;opacity:.75}
+.intelligence-hub{grid-column:2;grid-row:2;position:relative;z-index:2;justify-self:center;align-self:center;width:min(100%,250px);height:100%;max-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.intelligence-hub-orb{position:absolute;inset:0;display:grid;place-items:center;opacity:.88;filter:drop-shadow(0 0 24px rgba(109,83,227,.35))}
+.intelligence-hub-orb .orbital-scene{width:min(100%,170px);height:100%;max-height:170px}
+.intelligence-hub-label,.intelligence-hub>b,.intelligence-hub>small{position:relative;z-index:2;text-shadow:0 2px 12px #050611,0 0 12px #050611}
+.intelligence-hub-label{margin-top:72px;font:7px var(--mono);letter-spacing:2px;color:#d9c18a}
+.intelligence-hub>b{margin-top:4px;font:700 10px var(--heading);letter-spacing:1px;color:#f3efff}
+.intelligence-hub>small{margin-top:3px;font-size:7px;color:#b8b2d1}
+.intelligence-map-caption{position:absolute;left:4px;bottom:4px;display:flex;align-items:center;gap:8px;font:6px var(--mono);letter-spacing:1.4px;color:#8d9bb7}
+.intelligence-map-caption>span{width:5px;height:5px;border-radius:50%;background:#78d6ed;box-shadow:0 0 8px #78d6ed}
+.intelligence-map-caption i{font-style:normal;color:#c4a9e9}
+.intelligence-screen .intelligence-input-area{width:min(820px,90%);padding:0 0 3px}
+.intelligence-screen .intelligence-connection{font-size:6px;margin-bottom:6px}
+.intelligence-screen .intelligence-prompt{height:44px;border-radius:9px}
+.intelligence-screen .intelligence-prompt .voice-button,.intelligence-screen .intelligence-prompt .send-button{width:30px;height:30px}
+.intelligence-screen .intelligence-prompt input{font-size:10px}
+@media(orientation:portrait) and (max-width:700px){
+  .intelligence-screen{position:fixed;left:50%;top:50%;width:100svh;height:100vw;max-width:none;margin:0;padding:0 16px 7px;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .intelligence-screen .intelligence-topbar{height:38px;min-height:38px;flex-basis:38px}
+  .intelligence-node{min-height:48px;padding:6px 8px;gap:7px}
+  .intelligence-node-icon{width:27px;height:27px;flex-basis:27px}
+  .intelligence-node-copy b{font-size:8px}.intelligence-node-copy small{font-size:7px}
+  .intelligence-hub-orb .orbital-scene{max-height:125px}
+  .intelligence-hub-label{margin-top:55px}
+  .intelligence-screen .intelligence-input-area{padding-bottom:2px}
+}
+@media(prefers-reduced-motion:reduce){.intelligence-node{transition:none}}
