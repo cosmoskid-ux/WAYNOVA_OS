@@ -32,6 +32,44 @@ export default function App() {
     return <SpatialStudio onClose={() => { setDepartmentOpen(false); setTilesVisible(false) }} />
   }
 
+  if (departmentOpen && activeModule.name === 'Intelligence Core') {
+    return (
+      <main className="waynova department-mode intelligence-mode">
+        <div className="department-screen intelligence-screen">
+          <header className="environment-top">
+            <button className="back-to-tiles" onClick={() => { setDepartmentOpen(false); setTilesVisible(false) }}><ArrowLeft size={16}/> <span>WAYNOVA</span></button>
+            <span className="environment-status"><i /> INTELLIGENCE SPACE</span>
+            <button className="close-environment" onClick={() => { setDepartmentOpen(false); setTilesVisible(false) }} aria-label="Return to home"><X size={18}/></button>
+          </header>
+          <section className="intelligence-conversation">
+            <div className="intelligence-glow"/>
+            <div className="intelligence-welcome">
+              <div className="intelligence-mark"><BrainCircuit size={30}/><span/></div>
+              <p className="intelligence-eyebrow">WAYNOVA · INTELLIGENCE CORE</p>
+              <h1>Your space to think bigger.</h1>
+              <p className="intelligence-description">A place for questions, ideas, research and meaningful work.</p>
+              <div className="intelligence-capabilities">
+                <span><Sparkles size={13}/> REASON</span>
+                <span><Compass size={13}/> EXPLORE</span>
+                <span><BookOpen size={13}/> LEARN</span>
+              </div>
+            </div>
+          </section>
+          <section className="intelligence-input-area">
+            <div className="intelligence-connection"><span/> INTERFACE PREVIEW <b>AI NOT CONNECTED</b></div>
+            <form className="intelligence-prompt" onSubmit={submitCommand}>
+              <input value={command} onChange={(event) => setCommand(event.target.value)} placeholder="Ask WAYNOVA anything…" aria-label="Write a message to WAYNOVA"/>
+              <button type="button" className="voice-button" aria-label="Voice input coming later"><Mic size={17}/></button>
+              <button type="submit" className="send-button" aria-label="Send message"><Send size={16}/></button>
+            </form>
+            {notice && <p className="intelligence-notice"><Activity size={13}/>{notice}</p>}
+            <p className="intelligence-disclaimer">Your intelligence environment is taking shape. AI and memory connections come later.</p>
+          </section>
+        </div>
+      </main>
+    )
+  }
+
   if (departmentOpen) {
     const DepartmentIcon = activeModule.icon
     return (
@@ -73,7 +111,7 @@ export default function App() {
   return (
     <main className="waynova home-mode" onClick={() => setTilesVisible((visible) => !visible)}>
       <div className={tilesVisible ? 'home-screen tiles-visible' : 'home-screen'}>
-        <button className="home-core"  aria-label={tilesVisible ? 'Hide department tiles' : 'Reveal department tiles'}>
+        <button className="home-core" onClick={(event) => { event.stopPropagation(); setActiveModule(modules[0]); setDepartmentOpen(true); setTilesVisible(false) }} aria-label="Open Intelligence Space">
           <span className="entry-aura"/>
           <OrbitalScene/>
         </button>
