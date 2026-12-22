@@ -482,3 +482,32 @@
   .home-screen.tiles-visible .home-tile .panel-copy small{font-size:7px;white-space:normal}
   .home-screen .home-core{width:min(38vw,22svh,160px);height:min(38vw,22svh,160px)}
 }
+
+
+/* Compact the fixed top-and-bottom home tiles without moving their grid positions. */
+.home-screen.tiles-visible .home-tile{
+  width:min(100%,170px);
+  height:auto;
+  min-height:54px;
+  justify-self:center;
+  align-self:center;
+  padding:8px 9px;
+}
+@media(max-width:700px){
+  .home-screen.tiles-visible .home-tile{
+    width:min(100%,126px);
+    height:auto;
+    min-height:46px;
+    padding:6px;
+    gap:5px;
+  }
+  .home-screen.tiles-visible .home-tile .panel-icon{
+    width:23px;
+    height:23px;
+    flex:0 0 23px;
+  }
+  .home-screen.tiles-visible .home-tile .panel-icon svg{
+    width:13px;
+    height:13px;
+  }
+}
