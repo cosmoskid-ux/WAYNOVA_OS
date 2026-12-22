@@ -418,3 +418,67 @@
     animation: none !important;
   }
 }
+
+
+/* Stable home layout: four tiles above and four below the fixed centre core. */
+.home-screen.tiles-visible .home-tiles{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:1fr 1fr minmax(120px,1.2fr) 1fr 1fr;
+  gap:10px;
+  padding:clamp(12px,2.5vw,28px);
+  pointer-events:auto;
+}
+.home-screen.tiles-visible .home-tile{
+  position:relative;
+  inset:auto;
+  left:auto;
+  top:auto;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  min-height:54px;
+  height:100%;
+  align-self:stretch;
+  transform:none;
+  opacity:1;
+  offset-path:none;
+  offset-distance:0;
+  animation:none!important;
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.home-screen.tiles-visible .home-tile:nth-child(1){grid-column:1;grid-row:1}
+.home-screen.tiles-visible .home-tile:nth-child(2){grid-column:2;grid-row:1}
+.home-screen.tiles-visible .home-tile:nth-child(3){grid-column:3;grid-row:1}
+.home-screen.tiles-visible .home-tile:nth-child(4){grid-column:4;grid-row:1}
+.home-screen.tiles-visible .home-tile:nth-child(5){grid-column:1;grid-row:5}
+.home-screen.tiles-visible .home-tile:nth-child(6){grid-column:2;grid-row:5}
+.home-screen.tiles-visible .home-tile:nth-child(7){grid-column:3;grid-row:5}
+.home-screen.tiles-visible .home-tile:nth-child(8){grid-column:4;grid-row:5}
+.home-screen .home-core{
+  left:50%;
+  top:50%;
+  z-index:2;
+}
+@media(max-width:700px){
+  .home-screen.tiles-visible .home-tiles{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(112px,1.2fr) minmax(0,1fr) minmax(0,1fr);
+    gap:7px 8px;
+    padding:10px 9px;
+  }
+  .home-screen.tiles-visible .home-tile:nth-child(1){grid-column:1;grid-row:1}
+  .home-screen.tiles-visible .home-tile:nth-child(2){grid-column:2;grid-row:1}
+  .home-screen.tiles-visible .home-tile:nth-child(3){grid-column:1;grid-row:2}
+  .home-screen.tiles-visible .home-tile:nth-child(4){grid-column:2;grid-row:2}
+  .home-screen.tiles-visible .home-tile:nth-child(5){grid-column:1;grid-row:4}
+  .home-screen.tiles-visible .home-tile:nth-child(6){grid-column:2;grid-row:4}
+  .home-screen.tiles-visible .home-tile:nth-child(7){grid-column:1;grid-row:5}
+  .home-screen.tiles-visible .home-tile:nth-child(8){grid-column:2;grid-row:5}
+  .home-screen.tiles-visible .home-tile{padding:7px;gap:6px;border-radius:9px}
+  .home-screen.tiles-visible .home-tile .panel-copy b{font-size:9px;white-space:normal}
+  .home-screen.tiles-visible .home-tile .panel-copy small{font-size:7px;white-space:normal}
+  .home-screen .home-core{width:min(38vw,22svh,160px);height:min(38vw,22svh,160px)}
+}
