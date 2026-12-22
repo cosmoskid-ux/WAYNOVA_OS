@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type CSSProperties } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Activity, BookOpen, Boxes, BrainCircuit, Compass, Cpu, Globe2, Layers3, Mic, Search, Send, Settings2, ShieldCheck, Sparkles, Workflow, ArrowLeft, X } from 'lucide-react'
 import OrbitalScene from './components/OrbitalScene'
 import SpatialStudio from './components/SpatialStudio'
@@ -15,7 +15,6 @@ const modules = [
 ]
 
 export default function App() {
-  const [tilesVisible, setTilesVisible] = useState(false)
   const [activeModule, setActiveModule] = useState<(typeof modules)[number]>(modules[0])
   const [departmentOpen, setDepartmentOpen] = useState(false)
   const [command, setCommand] = useState('')
@@ -29,7 +28,7 @@ export default function App() {
   }
 
   if (departmentOpen && (activeModule.name === 'Spatial Studio' || activeModule.name === 'Earth Intelligence')) {
-    return <SpatialStudio onClose={() => { setDepartmentOpen(false); setTilesVisible(false) }} />
+    return <SpatialStudio onClose={() => { setDepartmentOpen(false) }} />
   }
 
   if (departmentOpen && activeModule.name === 'Intelligence Core') {
@@ -37,9 +36,9 @@ export default function App() {
       <main className="waynova department-mode intelligence-mode">
         <div className="department-screen intelligence-screen">
           <header className="environment-top intelligence-topbar">
-            <button className="back-to-tiles" onClick={() => { setDepartmentOpen(false); setTilesVisible(false) }}><ArrowLeft size={16}/> <span>WAYNOVA</span></button>
+            <button className="back-to-tiles" onClick={() => { setDepartmentOpen(false) }}><ArrowLeft size={16}/> <span>WAYNOVA</span></button>
             <span className="environment-status"><i /> INTELLIGENCE NETWORK · ONLINE</span>
-            <button className="close-environment" onClick={() => { setDepartmentOpen(false); setTilesVisible(false) }} aria-label="Return to home"><X size={18}/></button>
+            <button className="close-environment" onClick={() => { setDepartmentOpen(false) }} aria-label="Return to home"><X size={18}/></button>
           </header>
           <section className="intelligence-map" aria-label="WAYNOVA connected intelligence systems">
             <svg className="intelligence-links" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
@@ -95,7 +94,7 @@ export default function App() {
       <main className="waynova department-mode">
         <div className="department-screen">
           <header className="environment-top">
-            <button className="back-to-tiles" onClick={() => { setDepartmentOpen(false); setTilesVisible(true) }}><ArrowLeft size={16}/> <span>WAYNOVA</span></button>
+            <button className="back-to-tiles" onClick={() => { setDepartmentOpen(false) }}><ArrowLeft size={16}/> <span>WAYNOVA</span></button>
             <span className="environment-status"><i /> DEPARTMENT WORKSPACE</span>
             <button className="close-environment" onClick={() => { setDepartmentOpen(false); setTilesVisible(false) }} aria-label="Return to core"><X size={18}/></button>
           </header>
@@ -128,32 +127,43 @@ export default function App() {
   }
 
   return (
-    <main className="waynova home-mode" onClick={() => setTilesVisible((visible) => !visible)}>
-      <div className={tilesVisible ? 'home-screen tiles-visible' : 'home-screen'}>
-        <button className="home-core" onClick={(event) => { event.stopPropagation(); setActiveModule(modules[0]); setDepartmentOpen(true); setTilesVisible(false) }} aria-label="Open Intelligence Space">
-          <span className="entry-aura"/>
-          <OrbitalScene/>
-        </button>
-        <div className="home-tiles" aria-hidden={!tilesVisible}>
-          {modules.map(({ name, detail, icon: Icon }, index) => (
-            <button
-              key={name}
-              className="home-tile"
-              style={{ '--tile-index': index } as CSSProperties}
-              tabIndex={tilesVisible ? 0 : -1}
-              onClick={(event) => {
-                event.stopPropagation()
-                setActiveModule(modules[index])
-                setDepartmentOpen(true)
-                setTilesVisible(false)
-              }}
-            >
-              <span className="panel-icon"><Icon size={18}/></span>
-              <span className="panel-copy"><b>{name}</b><small>{detail}</small></span>
+    <main className="waynova home-mode">
+      <div className="home-screen command-launchpad">
+        <header className="launchpad-topbar">
+          <div className="launchpad-brand"><span className="launchpad-brand-mark"/> WAYNOVA <small>OPERATING SYSTEM</small></div>
+          <div className="launchpad-status"><i/> SYSTEM READY <span>·</span> CORE STANDBY</div>
+        </header>
+
+        <section className="launchpad-hero">
+          <div className="launchpad-orb-wrap">
+            <span className="launchpad-orbit launchpad-orbit-one"/>
+            <span className="launchpad-orbit launchpad-orbit-two"/>
+            <button className="home-core launchpad-core" onClick={() => { setActiveModule(modules[0]); setDepartmentOpen(true) }} aria-label="Open Intelligence Space">
+              <span className="entry-aura"/>
+              <OrbitalScene/>
             </button>
-          ))}
-        </div>
-        <span className="home-hint" aria-live="polite">{tilesVisible ? 'TAP ANYWHERE TO HIDE' : ''}</span>
+          </div>
+          <p className="launchpad-eyebrow">YOUR PERSONAL INTELLIGENCE ENVIRONMENT</p>
+          <h1>Think beyond limits.</h1>
+          <p className="launchpad-subtitle">One core. Many possibilities. Your world starts here.</p>
+          <button className="launchpad-enter" onClick={() => { setActiveModule(modules[0]); setDepartmentOpen(true) }}>
+            ENTER INTELLIGENCE SPACE <ArrowLeft size={14}/>
+          </button>
+        </section>
+
+        <section className="launchpad-bottom">
+          <div className="launchpad-activity">
+            <span className="launchpad-section-label"><Activity size={13}/> RECENT ACTIVITY</span>
+            <span className="launchpad-empty">No activity yet <i/> Your workspace is clear.</span>
+          </div>
+          <form className="launchpad-command" onSubmit={submitCommand}>
+            <span className="launchpad-command-mark"><Sparkles size={16}/></span>
+            <input value={command} onChange={(event) => setCommand(event.target.value)} placeholder="Give WAYNOVA a command…" aria-label="Give WAYNOVA a command"/>
+            <button type="submit" aria-label="Send command"><Send size={16}/></button>
+          </form>
+          {notice && <p className="launchpad-notice"><Activity size={13}/>{notice}</p>}
+        </section>
+        <div className="launchpad-footer"><span>WAYNOVA DIGITAL</span><span>BUILT FOR CURIOSITY <b>✦</b></span></div>
       </div>
     </main>
   )
