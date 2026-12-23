@@ -107,7 +107,7 @@ export default function App() {
     setCommand('')
     const localResponse = processCoreCommand(submitted)
     if (localResponse !== null) {
-      setMessages((current) => [...current, { id: Date.now() + 1, role: 'core', text: localResponse }].slice(-24))
+      setMessages((current) => [...current, { id: Date.now() + 1, role: 'core' as const, text: localResponse }].slice(-24))
       return
     }
     setAiBusy(true)
@@ -118,11 +118,11 @@ export default function App() {
         { role: 'user' as const, content: submitted },
       ]
       const answer = await generateWaynovaResponse(conversation, setAiStatus)
-      setMessages((current) => [...current, { id: Date.now() + 2, role: 'core', text: answer }].slice(-24))
+      setMessages((current) => [...current, { id: Date.now() + 2, role: 'core' as const, text: answer }].slice(-24))
       setAiStatus('ON-DEVICE AI · READY')
     } catch (error) {
       const detail = error instanceof Error ? error.message : 'Unknown model error'
-      setMessages((current) => [...current, { id: Date.now() + 3, role: 'core', text: 'I could not start the local AI model. Check your internet connection and available device memory, then try again. Details: ' + detail }].slice(-24))
+      setMessages((current) => [...current, { id: Date.now() + 3, role: 'core' as const, text: 'I could not start the local AI model. Check your internet connection and available device memory, then try again. Details: ' + detail }].slice(-24))
       setAiStatus('AI MODEL NEEDS ATTENTION')
     } finally {
       setAiBusy(false)
