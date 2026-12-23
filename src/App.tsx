@@ -6,8 +6,8 @@ import SpatialStudio from './components/SpatialStudio'
 type CoreMessage = { id: number; role: 'operator' | 'core'; text: string }
 
 function calculateSafely(expression: string): string {
-  const compact = expression.replace(/\\s+/g, '')
-  const tokens = compact.match(/\\d+(?:\\.\\d+)?|[()+\\-*/]/g) ?? []
+  const compact = expression.replace(/\s+/g, '')
+  const tokens = compact.match(/\d+(?:\.\d+)?|[()+\-*/]/g) ?? []
   if (!compact || tokens.join('') !== compact || compact.length > 80) return 'I could not read that calculation. Try something like: calculate (12 + 8) / 4.'
   let index = 0
   const factor = (): number => {
@@ -19,7 +19,7 @@ function calculateSafely(expression: string): string {
       if (tokens[index++] !== ')') throw new Error('Missing closing bracket')
       return value
     }
-    if (token === undefined || !/^\\d+(?:\\.\\d+)?$/.test(token)) throw new Error('Invalid number')
+    if (token === undefined || !/^\d+(?:\.\d+)?$/.test(token)) throw new Error('Invalid number')
     return Number(token)
   }
   const term = (): number => {
@@ -53,21 +53,21 @@ function calculateSafely(expression: string): string {
 function processCoreCommand(input: string): string {
   const command = input.trim()
   const normalized = command.toLowerCase()
-  if (/^(help|commands|what can you do\\??)$/.test(normalized)) {
-    return 'CORE COMMANDS\\n• help — show available commands\\n• calculate 12 * (4 + 2) — solve arithmetic\\n• time — show your device time\\n• date — show today’s date\\n• status — check the Core status\\n• who are you — identify WAYNOVA\\n• clear conversation — clear this session’s chat'
+  if (/^(help|commands|what can you do\??)$/.test(normalized)) {
+    return 'CORE COMMANDS\n• help — show available commands\n• calculate 12 * (4 + 2) — solve arithmetic\n• time — show your device time\n• date — show today’s date\n• status — check the Core status\n• who are you — identify WAYNOVA\n• clear conversation — clear this session’s chat'
   }
   if (/^(status|system status)$/.test(normalized)) {
-    return 'INTELLIGENCE CORE: ACTIVE\\nMode: local command engine\\nSession conversation: active\\nCloud AI and long-term memory: not connected yet.'
+    return 'INTELLIGENCE CORE: ACTIVE\nMode: local command engine\nSession conversation: active\nCloud AI and long-term memory: not connected yet.'
   }
-  if (/^(time|what time is it\\??)$/.test(normalized)) {
+  if (/^(time|what time is it\??)$/.test(normalized)) {
     return 'Your device time is ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(new Date()) + '.'
   }
-  if (/^(date|today|what is the date\\??)$/.test(normalized)) {
+  if (/^(date|today|what is the date\??)$/.test(normalized)) {
     return 'Today is ' + new Intl.DateTimeFormat(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date()) + '.'
   }
   if (normalized.startsWith('calculate ')) return calculateSafely(command.slice(10))
-  if (/^[\\d\\s().+*/-]+$/.test(command) && /[+*/-]/.test(command)) return calculateSafely(command)
-  if (/^(who are you|what is waynova\\??)$/.test(normalized)) {
+  if (/^[\d\s().+*/-]+$/.test(command) && /[+*/-]/.test(command)) return calculateSafely(command)
+  if (/^(who are you|what is waynova\??)$/.test(normalized)) {
     return 'I am WAYNOVA OS — a modular digital intelligence environment. My local Core can process basic commands now; connecting a secure AI reasoning service is a later milestone.'
   }
   return 'I received your command, but this Core is currently running its first local milestone. I can calculate expressions, tell the date and time, report system status, and explain my available commands. Type “help” to see them. General AI reasoning will be enabled when a secure AI service is connected.'
