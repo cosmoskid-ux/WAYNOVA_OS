@@ -100,7 +100,8 @@ export default function App() {
       return
     }
     const response = processCoreCommand(submitted)
-    setMessages((current) => [...current, { id: Date.now(), role: 'operator', text: submitted }, { id: Date.now() + 1, role: 'core', text: response }].slice(-24))
+    const exchange: CoreMessage[] = [{ id: Date.now(), role: 'operator', text: submitted }, { id: Date.now() + 1, role: 'core', text: response }]
+    setMessages((current) => [...current, ...exchange].slice(-24))
     setCommand('')
   }
 
