@@ -790,3 +790,57 @@
 @media(max-width:600px){.command-launchpad{padding:12px 13px 10px}.launchpad-topbar{height:36px;flex-basis:36px}.launchpad-brand{font-size:10px;gap:7px;letter-spacing:1.8px}.launchpad-brand small{font-size:6px;letter-spacing:.7px}.launchpad-status{font-size:6px;gap:5px;letter-spacing:.5px}.launchpad-orb-wrap{width:min(66vw,34svh,250px);margin-bottom:0}.launchpad-eyebrow{font-size:6px;letter-spacing:1.4px;margin-bottom:8px}.launchpad-hero h1{font-size:27px}.launchpad-subtitle{font-size:9px;margin:7px 0 15px}.launchpad-enter{height:34px;font-size:6px}.launchpad-activity{margin-bottom:8px}.launchpad-section-label{font-size:6px}.launchpad-empty{font-size:7px}.launchpad-command{height:44px;padding-left:9px;gap:7px}.launchpad-command input{font-size:9px}.launchpad-command input::placeholder{font-size:8px}.launchpad-footer{font-size:5px;height:20px;flex-basis:20px}}
 @media(max-height:430px) and (orientation:landscape){.launchpad-orb-wrap{width:min(33vw,38svh,210px)}.launchpad-hero h1{font-size:25px}.launchpad-subtitle{margin:5px 0 9px}.launchpad-enter{height:30px}.launchpad-bottom{width:min(560px,85%)}.launchpad-command{height:39px}}
 @media(prefers-reduced-motion:reduce){.launchpad-orbit{animation:none!important}.launchpad-enter{transition:none}}
+
+
+/* Lightweight local Intelligence Core conversation */
+.core-conversation {
+  width: min(100%, 760px);
+  max-height: 190px;
+  overflow-y: auto;
+  margin: 12px auto 0;
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+}
+.core-empty-state {
+  margin: 0;
+  color: rgba(185, 204, 232, .62);
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-align: center;
+}
+.core-empty-state span { color: #8bdcff; padding: 0 5px; }
+.core-message {
+  max-width: min(88%, 620px);
+  padding: 9px 12px;
+  border: 1px solid rgba(132, 171, 224, .16);
+  border-radius: 12px;
+  background: rgba(13, 24, 47, .76);
+  text-align: left;
+}
+.core-message-operator { align-self: flex-end; border-color: rgba(157, 133, 255, .28); background: rgba(56, 43, 99, .24); }
+.core-message-core { align-self: flex-start; }
+.core-message > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #91dfff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.core-message-operator > span { color: #c4a9ff; }
+.core-message p {
+  margin: 0;
+  color: rgba(235, 242, 255, .9);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .core-conversation { max-height: 145px; margin-top: 8px; gap: 6px; }
+  .core-message { padding: 7px 9px; border-radius: 10px; }
+  .core-message p { font-size: 11px; }
+}
