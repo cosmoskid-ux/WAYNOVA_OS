@@ -143,7 +143,6 @@ export default function App() {
               <OrbitalScene/>
             </button>
           </div>
-          <p className="launchpad-eyebrow">YOUR PERSONAL INTELLIGENCE ENVIRONMENT</p>
           <h1>Think beyond limits.</h1>
           <p className="launchpad-subtitle">One core. Many possibilities. Your world starts here.</p>
           <button className="launchpad-enter" onClick={() => { setActiveModule(modules[0]); setDepartmentOpen(true) }}>
