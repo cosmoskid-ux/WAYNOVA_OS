@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Activity, BookOpen, Boxes, BrainCircuit, Compass, Cpu, Globe2, Layers3, Mic, Search, Send, Settings2, ShieldCheck, Sparkles, Workflow, ArrowLeft, X } from 'lucide-react'
+import { generateWaynovaResponse } from './lib/waynovaAI'
 import OrbitalScene from './components/OrbitalScene'
 import SpatialStudio from './components/SpatialStudio'
 
@@ -50,14 +51,14 @@ function calculateSafely(expression: string): string {
   }
 }
 
-function processCoreCommand(input: string): string {
+function processCoreCommand(input: string): string | null {
   const command = input.trim()
   const normalized = command.toLowerCase()
   if (/^(help|commands|what can you do\??)$/.test(normalized)) {
     return 'CORE COMMANDS\n• help — show available commands\n• calculate 12 * (4 + 2) — solve arithmetic\n• time — show your device time\n• date — show today’s date\n• status — check the Core status\n• who are you — identify WAYNOVA\n• clear conversation — clear this session’s chat'
   }
   if (/^(status|system status)$/.test(normalized)) {
-    return 'INTELLIGENCE CORE: ACTIVE\nMode: local command engine\nSession conversation: active\nCloud AI and long-term memory: not connected yet.'
+    return 'INTELLIGENCE CORE: ACTIVE\nMode: on-device AI + local command engine\nSession conversation: active\nModel: downloads on first AI request; long-term memory is not connected yet.'
   }
   if (/^(time|what time is it\??)$/.test(normalized)) {
     return 'Your device time is ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(new Date()) + '.'
@@ -70,7 +71,7 @@ function processCoreCommand(input: string): string {
   if (/^(who are you|what is waynova\??)$/.test(normalized)) {
     return 'I am WAYNOVA OS — a modular digital intelligence environment. My local Core can process basic commands now; connecting a secure AI reasoning service is a later milestone.'
   }
-  return 'I received your command, but this Core is currently running its first local milestone. I can calculate expressions, tell the date and time, report system status, and explain my available commands. Type “help” to see them. General AI reasoning will be enabled when a secure AI service is connected.'
+  return null
 }
 
 const modules = [
@@ -89,20 +90,43 @@ export default function App() {
   const [departmentOpen, setDepartmentOpen] = useState(false)
   const [command, setCommand] = useState('')
   const [messages, setMessages] = useState<CoreMessage[]>([])
+  const [aiBusy, setAiBusy] = useState(false)
+  const [aiStatus, setAiStatus] = useState('ON-DEVICE AI · READY')
 
-  function submitCommand(event: FormEvent<HTMLFormElement>) {
+  async function submitCommand(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const submitted = command.trim()
-    if (!submitted) return
+    if (!submitted || aiBusy) return
     if (submitted.toLowerCase() === 'clear conversation') {
       setMessages([])
       setCommand('')
       return
     }
-    const response = processCoreCommand(submitted)
-    const exchange: CoreMessage[] = [{ id: Date.now(), role: 'operator', text: submitted }, { id: Date.now() + 1, role: 'core', text: response }]
-    setMessages((current) => [...current, ...exchange].slice(-24))
+    const userMessage: CoreMessage = { id: Date.now(), role: 'operator', text: submitted }
+    setMessages((current) => [...current, userMessage].slice(-24))
     setCommand('')
+    const localResponse = processCoreCommand(submitted)
+    if (localResponse !== null) {
+      setMessages((current) => [...current, { id: Date.now() + 1, role: 'core', text: localResponse }].slice(-24))
+      return
+    }
+    setAiBusy(true)
+    setAiStatus('LOADING ON-DEVICE AI')
+    try {
+      const conversation = [
+        ...messages.slice(-10).map((message) => ({ role: message.role === 'operator' ? 'user' as const : 'assistant' as const, content: message.text })),
+        { role: 'user' as const, content: submitted },
+      ]
+      const answer = await generateWaynovaResponse(conversation, setAiStatus)
+      setMessages((current) => [...current, { id: Date.now() + 2, role: 'core', text: answer }].slice(-24))
+      setAiStatus('ON-DEVICE AI · READY')
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : 'Unknown model error'
+      setMessages((current) => [...current, { id: Date.now() + 3, role: 'core', text: 'I could not start the local AI model. Check your internet connection and available device memory, then try again. Details: ' + detail }].slice(-24))
+      setAiStatus('AI MODEL NEEDS ATTENTION')
+    } finally {
+      setAiBusy(false)
+    }
   }
 
   if (departmentOpen && (activeModule.name === 'Spatial Studio' || activeModule.name === 'Earth Intelligence')) {
@@ -153,14 +177,14 @@ export default function App() {
             <div className="intelligence-map-caption"><span/> SYSTEMS MAP <i>8 DOMAINS · 1 CORE</i></div>
           </section>
           <section className="intelligence-input-area">
-            <div className="intelligence-connection"><span/> OPERATOR CONSOLE <b>AI CONNECTION COMING LATER</b></div>
+            <div className="intelligence-connection"><span/> OPERATOR CONSOLE <b>{aiStatus}</b></div>
             <form className="intelligence-prompt" onSubmit={submitCommand}>
               <input value={command} onChange={(event) => setCommand(event.target.value)} placeholder="Give WAYNOVA a task, question or idea…" aria-label="Write a command to WAYNOVA"/>
               <button type="button" className="voice-button" aria-label="Voice input coming later"><Mic size={17}/></button>
               <button type="submit" className="send-button" aria-label="Send command"><Send size={16}/></button>
             </form>
             <div className="core-conversation" aria-live="polite">
-              {messages.length === 0 ? <p className="core-empty-state">CORE READY <span>·</span> Type “help” to begin.</p> : messages.map((message) => (
+              {messages.length === 0 ? <p className="core-empty-state">CORE READY <span>·</span> {aiBusy ? 'AI is working…' : 'Ask WAYNOVA anything.'}</p> : messages.map((message) => (
                 <article key={message.id} className={`core-message core-message-${message.role}`}>
                   <span>{message.role === 'operator' ? 'YOU' : 'WAYNOVA CORE'}</span>
                   <p>{message.text}</p>
