@@ -3,6 +3,76 @@ import { Activity, BookOpen, Boxes, BrainCircuit, Compass, Cpu, Globe2, Layers3,
 import OrbitalScene from './components/OrbitalScene'
 import SpatialStudio from './components/SpatialStudio'
 
+type CoreMessage = { id: number; role: 'operator' | 'core'; text: string }
+
+function calculateSafely(expression: string): string {
+  const compact = expression.replace(/\\s+/g, '')
+  const tokens = compact.match(/\\d+(?:\\.\\d+)?|[()+\\-*/]/g) ?? []
+  if (!compact || tokens.join('') !== compact || compact.length > 80) return 'I could not read that calculation. Try something like: calculate (12 + 8) / 4.'
+  let index = 0
+  const factor = (): number => {
+    const token = tokens[index++]
+    if (token === '+') return factor()
+    if (token === '-') return -factor()
+    if (token === '(') {
+      const value = expressionValue()
+      if (tokens[index++] !== ')') throw new Error('Missing closing bracket')
+      return value
+    }
+    if (token === undefined || !/^\\d+(?:\\.\\d+)?$/.test(token)) throw new Error('Invalid number')
+    return Number(token)
+  }
+  const term = (): number => {
+    let value = factor()
+    while (tokens[index] === '*' || tokens[index] === '/') {
+      const operator = tokens[index++]
+      const next = factor()
+      if (operator === '/' && next === 0) throw new Error('Division by zero')
+      value = operator === '*' ? value * next : value / next
+    }
+    return value
+  }
+  const expressionValue = (): number => {
+    let value = term()
+    while (tokens[index] === '+' || tokens[index] === '-') {
+      const operator = tokens[index++]
+      const next = term()
+      value = operator === '+' ? value + next : value - next
+    }
+    return value
+  }
+  try {
+    const result = expressionValue()
+    if (index !== tokens.length || !Number.isFinite(result)) throw new Error('Invalid calculation')
+    return '= ' + Number(result.toPrecision(12)).toString()
+  } catch {
+    return 'That calculation is incomplete or invalid. Check the brackets and operators, then try again.'
+  }
+}
+
+function processCoreCommand(input: string): string {
+  const command = input.trim()
+  const normalized = command.toLowerCase()
+  if (/^(help|commands|what can you do\\??)$/.test(normalized)) {
+    return 'CORE COMMANDS\\n• help — show available commands\\n• calculate 12 * (4 + 2) — solve arithmetic\\n• time — show your device time\\n• date — show today’s date\\n• status — check the Core status\\n• who are you — identify WAYNOVA\\n• clear conversation — clear this session’s chat'
+  }
+  if (/^(status|system status)$/.test(normalized)) {
+    return 'INTELLIGENCE CORE: ACTIVE\\nMode: local command engine\\nSession conversation: active\\nCloud AI and long-term memory: not connected yet.'
+  }
+  if (/^(time|what time is it\\??)$/.test(normalized)) {
+    return 'Your device time is ' + new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(new Date()) + '.'
+  }
+  if (/^(date|today|what is the date\\??)$/.test(normalized)) {
+    return 'Today is ' + new Intl.DateTimeFormat(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date()) + '.'
+  }
+  if (normalized.startsWith('calculate ')) return calculateSafely(command.slice(10))
+  if (/^[\\d\\s().+*/-]+$/.test(command) && /[+*/-]/.test(command)) return calculateSafely(command)
+  if (/^(who are you|what is waynova\\??)$/.test(normalized)) {
+    return 'I am WAYNOVA OS — a modular digital intelligence environment. My local Core can process basic commands now; connecting a secure AI reasoning service is a later milestone.'
+  }
+  return 'I received your command, but this Core is currently running its first local milestone. I can calculate expressions, tell the date and time, report system status, and explain my available commands. Type “help” to see them. General AI reasoning will be enabled when a secure AI service is connected.'
+}
+
 const modules = [
   { name: 'Intelligence Core', detail: 'Reasoning & orchestration', icon: BrainCircuit },
   { name: 'Notebook', detail: 'Memory & knowledge', icon: BookOpen },
@@ -18,12 +88,19 @@ export default function App() {
   const [activeModule, setActiveModule] = useState<(typeof modules)[number]>(modules[0])
   const [departmentOpen, setDepartmentOpen] = useState(false)
   const [command, setCommand] = useState('')
-  const [notice, setNotice] = useState('')
+  const [messages, setMessages] = useState<CoreMessage[]>([])
 
   function submitCommand(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!command.trim()) return
-    setNotice('Command received by the interface. The Intelligence Core is not connected yet.')
+    const submitted = command.trim()
+    if (!submitted) return
+    if (submitted.toLowerCase() === 'clear conversation') {
+      setMessages([])
+      setCommand('')
+      return
+    }
+    const response = processCoreCommand(submitted)
+    setMessages((current) => [...current, { id: Date.now(), role: 'operator', text: submitted }, { id: Date.now() + 1, role: 'core', text: response }].slice(-24))
     setCommand('')
   }
 
@@ -81,7 +158,14 @@ export default function App() {
               <button type="button" className="voice-button" aria-label="Voice input coming later"><Mic size={17}/></button>
               <button type="submit" className="send-button" aria-label="Send command"><Send size={16}/></button>
             </form>
-            {notice && <p className="intelligence-notice"><Activity size={13}/>{notice}</p>}
+            <div className="core-conversation" aria-live="polite">
+              {messages.length === 0 ? <p className="core-empty-state">CORE READY <span>·</span> Type “help” to begin.</p> : messages.map((message) => (
+                <article key={message.id} className={`core-message core-message-${message.role}`}>
+                  <span>{message.role === 'operator' ? 'YOU' : 'WAYNOVA CORE'}</span>
+                  <p>{message.text}</p>
+                </article>
+              ))}
+            </div>
           </section>
         </div>
       </main>
@@ -118,7 +202,14 @@ export default function App() {
               <button type="button" className="voice-button" aria-label="Voice input not connected"><Mic size={17}/></button>
               <button type="submit" className="send-button" aria-label="Submit command"><Send size={16}/></button>
             </form>
-            {notice && <p className="notice"><Activity size={14}/>{notice}</p>}
+            <div className="core-conversation" aria-live="polite">
+              {messages.length === 0 ? <p className="core-empty-state">CORE READY <span>·</span> Type “help” to begin.</p> : messages.map((message) => (
+                <article key={message.id} className={`core-message core-message-${message.role}`}>
+                  <span>{message.role === 'operator' ? 'YOU' : 'WAYNOVA CORE'}</span>
+                  <p>{message.text}</p>
+                </article>
+              ))}
+            </div>
             <div className="dock-footer"><span><ShieldCheck size={13}/> PRIVATE OPERATOR SPACE</span><span><Cpu size={13}/> THREE.JS · WEBGL</span><span><Layers3 size={13}/> MODULAR ENVIRONMENT</span></div>
           </section>
         </div>
@@ -160,7 +251,14 @@ export default function App() {
             <input value={command} onChange={(event) => setCommand(event.target.value)} placeholder="Give WAYNOVA a command…" aria-label="Give WAYNOVA a command"/>
             <button type="submit" aria-label="Send command"><Send size={16}/></button>
           </form>
-          {notice && <p className="launchpad-notice"><Activity size={13}/>{notice}</p>}
+          <div className="core-conversation" aria-live="polite">
+              {messages.length === 0 ? <p className="core-empty-state">CORE READY <span>·</span> Type “help” to begin.</p> : messages.map((message) => (
+                <article key={message.id} className={`core-message core-message-${message.role}`}>
+                  <span>{message.role === 'operator' ? 'YOU' : 'WAYNOVA CORE'}</span>
+                  <p>{message.text}</p>
+                </article>
+              ))}
+            </div>
         </section>
         <div className="launchpad-footer"><span>WAYNOVA DIGITAL</span><span>BUILT FOR CURIOSITY <b>✦</b></span></div>
       </div>
